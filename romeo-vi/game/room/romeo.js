@@ -92,5 +92,14 @@ export function createRomeo({ world, sprites, tuning, state }) {
     drawFrame(g, sheet, ROW[me.facing], frame, me.x, me.y, me.flip);
   }
 
-  return { me, goTo, update, draw, interact };
+  // Tap to walk (phones): straight to a spot in the room he is in.
+  function walkTo(x, y) {
+    const r = world.roomAt(me.x, me.y);
+    if (!r || world.roomAt(x, y) !== r || !world.walkable(x, y)) return false;
+    me.path = [{ x, y, room: r.id }];
+    me.then = null;
+    return true;
+  }
+
+  return { me, goTo, walkTo, update, draw, interact };
 }

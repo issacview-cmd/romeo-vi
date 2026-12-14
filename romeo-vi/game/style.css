@@ -565,3 +565,50 @@ button.gold { background: var(--gold); color: #1b1d2b; border: 0; font-weight: b
 /* AUTO cooldown bar (owner: visible, not just "10s"): fills along the bottom of the button */
 #auto-btn { position: relative; }
 #auto-btn::after { content: ''; position: absolute; left: -8px; bottom: -9px; height: 5px; width: calc((100% + 16px) * var(--pn, 0)); background: #4fd463; box-shadow: 0 0 6px #4fd463; border-radius: 2px; transition: width .1s linear; }
+
+/* ================= MOBILE (owner: landscape only) — body.touch, set by gui/mobile.js ================= */
+body.touch { height: 100dvh; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body.touch footer { display: none; }
+body.touch #stage { padding: 0; }
+body.touch #hud { padding: 4px 10px; gap: 8px; }
+body.touch #hud .title { display: none; }
+body.touch .focus .bar { width: 120px; }
+/* STATS drawer: the left column slides in over the room */
+body.touch #sidecol { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; padding: 10px; background: #160a28f2; border-right: 3px solid #3ce6ff; z-index: 30; transform: translateX(-105%); transition: transform .25s ease-out; overflow-y: auto; }
+body.touch.drawer #sidecol { transform: none; }
+#stats-tab { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 31; writing-mode: vertical-rl; padding: 14px 6px; font: 15px Impact, sans-serif; letter-spacing: 2px; color: #160a28; background: #3ce6ff; border: 0; border-radius: 0 10px 10px 0; box-shadow: 3px 0 0 #160a28; }
+body.touch.drawer #stats-tab { left: 260px; }
+/* USE / BACK buttons */
+#touchpad { position: fixed; right: 14px; bottom: 14px; z-index: 40; display: flex; align-items: flex-end; gap: 12px; pointer-events: none; }
+#touchpad button { pointer-events: auto; border-radius: 50%; border: 3px solid #160a28; font: 16px Impact, sans-serif; letter-spacing: 1px; color: #fff; -webkit-text-stroke: 1.5px #160a28; paint-order: stroke fill; box-shadow: 0 5px 0 #160a28; opacity: .9; touch-action: none; }
+#touchpad .tp-use { width: 78px; height: 78px; background: radial-gradient(circle at 35% 30%, #ffb36b, #ff6a3c 60%, #c83c6e); }
+#touchpad .tp-back { width: 56px; height: 56px; font-size: 13px; background: radial-gradient(circle at 35% 30%, #8a7ab0, #501e6e); margin-bottom: 30px; }
+#touchpad button.down { transform: translateY(4px); box-shadow: 0 1px 0 #160a28; }
+/* Things that sit bottom-right move left of the buttons */
+body.touch #claims { right: 170px; bottom: 10px; }
+body.touch #mailping { bottom: 10px; }
+/* Bigger tap targets */
+body.touch button.small, body.touch #vibe, body.touch #auto-btn { min-height: 44px; }
+body.touch .desk-icon { min-width: 72px; }
+body.touch .store button, body.touch .shop-row, body.touch .mail-line { min-height: 40px; }
+/* Windows fill the phone screen */
+body.touch #pc, body.touch #mind, body.touch #station { inset: 4px !important; width: auto !important; height: auto !important; max-width: none !important; max-height: none !important; }
+body.touch #desk-term { display: none; }
+/* Turn your phone: shown only when held upright */
+#rotate { display: none; }
+@media (orientation: portrait) {
+  body.touch #rotate { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #160a28; color: #fff; font-family: Consolas, monospace; text-align: center; }
+  body.touch #rotate b { font: 28px Impact, sans-serif; letter-spacing: 2px; color: #ffff55; -webkit-text-stroke: 2px #000; paint-order: stroke fill; }
+  body.touch #rotate span { color: #9aa0c0; }
+  body.touch #touchpad, body.touch #stats-tab { display: none; }
+}
+#rotate .rot-phone { width: 46px; height: 80px; border: 4px solid #3ce6ff; border-radius: 9px; animation: rot-phone 1.6s ease-in-out infinite; }
+@keyframes rot-phone { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+/* Phones: one thin HUD row so the room gets the height */
+body.touch #hud { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; border-bottom-width: 1px; }
+body.touch #hud .left { flex-direction: row; align-items: center; gap: 12px; }
+body.touch #smoke, body.touch #debuffs:empty { display: none; }
+body.touch #hud #day { font-size: 16px; }
+body.touch #stage { padding: 2px 56px 2px 40px; }
+body.touch.win-open #touchpad, body.touch.win-open #stats-tab { display: none; }
+body.touch #rightcol { transform: scale(.78); transform-origin: right center; }

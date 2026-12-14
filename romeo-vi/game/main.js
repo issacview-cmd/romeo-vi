@@ -39,6 +39,8 @@ import { bigNumber } from './systems/numbers.js';
 import { showTitle } from './gui/title.js';
 import { createTexts } from './gui/texts.js';
 import { createClaims } from './gui/claims.js';
+import { createMobile } from './gui/mobile.js';
+const mobile = createMobile(); // phones: touch buttons, drawer, turn-your-phone card
 import { createDiary } from './systems/diary.js';
 
 // The title screen shows while everything loads; the game starts on Start.
@@ -210,11 +212,13 @@ const LH = world.height + OFFSET;
 // Scales the room up to fill the window, in half steps so pixels stay crisp.
 function fitCanvas() {
   const stage = canvas.parentElement;
-  const side = 2 * (document.getElementById('sidecol').offsetWidth + 24); // room sits between the left and right columns
+  // Room sits between the left and right columns (on phones the left column is a drawer).
+  const side = document.body.classList.contains('touch') ? 0 : 2 * (document.getElementById('sidecol').offsetWidth + 24);
   const fit = Math.min((stage.clientWidth - side) / LW, stage.clientHeight / LH);
   // Whole steps in real screen pixels (Windows 125%/150% scaling included), so every pixel is the same size.
   const dpr = devicePixelRatio || 1;
-  const scale = fit * dpr >= 1 ? Math.floor(fit * dpr) / dpr : fit;
+  // Phones: fill the screen (any size); desktop: whole pixel steps so pixels stay even.
+  const scale = document.body.classList.contains('touch') ? fit : fit * dpr >= 1 ? Math.floor(fit * dpr) / dpr : fit;
   RS = Math.max(1, Math.round(scale * dpr)); // whole screen pixels per game pixel
   canvas.width = LW * RS; canvas.height = LH * RS;
   g.imageSmoothingEnabled = false;
@@ -272,8 +276,9 @@ canvas.addEventListener('mousemove', e => {
 canvas.addEventListener('mouseleave', () => { tip.hidden = true; });
 canvas.addEventListener('click', e => {
   if (pc.isOpen || stationWin.isOpen || mindWin.isOpen) return;
-  const p = toWorld(e);
-  targetAt(p.x, p.y)?.run?.();
+  const p = toWorld(e), t = targetAt(p.x, p.y);
+  if (t) t.run?.();
+  else if (mobile.on) romeo.walkTo(p.x, p.y); // phones: tap the floor to walk there
 });
 
 // Room editor: opens in this same window (it has a Back to game button).
@@ -402,7 +407,7 @@ function frame(now) {
   const things = [...world.standing(), ...roomView.things(wall), ...roomView.pads(world, station.allBotsBought()), ...bots.things(now)];
   things.push({ depth: romeo.me.y, draw: g2 => romeo.draw(g2, now) });
   things.sort((a, b) => a.depth - b.depth).forEach(t => t.draw(g));
-  if (!pc.isOpen && !stationWin.isOpen && !mindWin.isOpen) drawSpaceHint(g);
+  if (!pc.isOpen && !stationWin.isOpen && !mindWin.isOpen && !mobile.on) drawSpaceHint(g); // phones use the USE button
   floaters.draw(g, romeo.me.x, romeo.me.y, now);
   grid.draw(g);
   g.restore();
