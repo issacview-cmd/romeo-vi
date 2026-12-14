@@ -1,5 +1,5 @@
 {
- "range": "Tuning!A1:D88",
+ "range": "Tuning!A1:D89",
  "values": [
   [
    "ID",
@@ -528,6 +528,12 @@
    "1",
    "Growth curve through each unit (it's already on a log scale). Over 1 = slow start, fast finish",
    "Claude"
+  ],
+  [
+   "delegate_bonus_per_bot",
+   "0.1",
+   "Delegate Code (Shop): each bot out working (not charging) adds this to Romeo's own prompt (tokens and prompts). 10 bots = x2",
+   "Owner"
   ]
  ]
 }

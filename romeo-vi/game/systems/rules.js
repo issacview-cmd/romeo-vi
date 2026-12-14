@@ -24,6 +24,8 @@ export function unlocked(rule, state) {
   }
   if ((m = rule.match(/^owned:(\w+)>=(\d+)$/))) return (state.owned[m[1]] || 0) >= Number(m[2]);
   if ((m = rule.match(/^event:(\w+)$/))) return !!state.events[m[1]];
+  // Computers owned (computers>=4)
+  if ((m = rule.match(/^computers>=(\d+)$/))) return Object.keys(state.slots || {}).filter(k => k.startsWith('pc_')).length >= Number(m[1]);
   // An idea bought in the Mind tree (idea:g_horses)
   if ((m = rule.match(/^idea:(\w+)$/))) return !!state.ideas?.[m[1]];
   console.warn('Unknown unlock rule:', rule);

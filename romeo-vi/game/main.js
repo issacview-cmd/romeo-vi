@@ -106,6 +106,13 @@ const world = createWorld(ownedLayout, sprites, {
 });
 station = createStation({ state, tuning, world, economy, notify, pcTiers, botTiers, botStart, ideas });
 const bots = createBots({ state, station, world, sprites, tuning });
+// DELEGATE CODE (Shop, owner): Vibe Code becomes Delegate Code once 4+ computers are owned and
+// it is bought. Each bot out working (not charging) adds delegate_bonus_per_bot to Romeo's prompts.
+const delegating = () => (state.owned.shop_delegate_code || 0) > 0;
+const workingBots = () => Object.values(bots.bots).filter(b => b.mode !== 'charging' && b.mode !== 'to_charger').length;
+const delegateBonus = () => delegating() ? 1 + tuning.delegate_bonus_per_bot * workingBots() : 1;
+prompting.hooks.bonus = delegateBonus;
+globalThis.romeoDelegate = { delegating, delegateBonus };
 const sidebar = createSidebar({ state, station, bots, world });
 const romeo = createRomeo({ world, sprites, tuning, state });
 const grid = createDevGrid({ world, tile: layout.tile });

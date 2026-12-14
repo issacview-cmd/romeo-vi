@@ -1,5 +1,5 @@
 {
- "range": "Shop!A1:P13",
+ "range": "Shop!A1:P14",
  "values": [
   [
    "Item",
@@ -233,6 +233,24 @@
    "shop_auto_claim",
    "none",
    "paydays>=1",
+   "1"
+  ],
+  [
+   "Delegate code",
+   "Vibe Code becomes Delegate Code. Every bot out working adds +0.1x to Romeo's own prompts",
+   "4000",
+   "None",
+   "",
+   "None (renames Vibe Code)",
+   "None",
+   "4 computers owned",
+   "Owner",
+   "",
+   "",
+   "Productivity tools",
+   "shop_delegate_code",
+   "none",
+   "computers>=4",
    "1"
   ]
  ]

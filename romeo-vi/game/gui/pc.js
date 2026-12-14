@@ -86,7 +86,7 @@ export function createPC({ state, tuning, prompting, focus, onSend, onTab }) {
     $('appwin').hidden = name === 'desktop';
     for (const p of document.querySelectorAll('.app-pane')) p.hidden = p.id !== 'app-' + name;
     pc.app = name;
-    pc.appName = title || NAMES[name] || name;
+    pc.appName = name === 'chat' && globalThis.romeoDelegate?.delegating() ? 'Delegate Code' : title || NAMES[name] || name;
     const ICON = { chat: 'vibe', shop: 'shop', kpis: 'kpis', settings: 'settings', abandoned: 'abandoned', calendar: 'calendar', email: 'email' };
     const t = $('appwin-title');
     t.replaceChildren();
@@ -152,7 +152,7 @@ export function createPC({ state, tuning, prompting, focus, onSend, onTab }) {
     const cool = Math.max(0, Math.min(1, 1 - (state.cooldownUntil - Date.now()) / total));
     fill.style.width = (cool * 100) + '%';
     btn.disabled = cool < 1 || !!state.pending || pc.typed < text.length || !focus.canPrompt();
-    label.textContent = focus.napping() ? focus.restLabel() : state.focus <= 0 ? 'Fried' : 'Vibe code';
+    label.textContent = focus.napping() ? focus.restLabel() : state.focus <= 0 ? 'Fried' : globalThis.romeoDelegate?.delegating() ? `Delegate code ×${globalThis.romeoDelegate.delegateBonus().toFixed(1)}` : 'Vibe code';
     $('thinking-dots').textContent = '.'.repeat(1 + Math.floor(now / 400) % 3);
   }
 

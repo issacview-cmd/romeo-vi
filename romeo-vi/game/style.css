@@ -536,3 +536,29 @@ button.gold { background: var(--gold); color: #1b1d2b; border: 0; font-weight: b
 .claim-all { font: 13px Impact, sans-serif; letter-spacing: 1px; color: #160a28; background: #ffff55; border: 0; border-radius: 6px; padding: 5px 10px; box-shadow: 0 3px 0 #a8a020; cursor: pointer; }
 @keyframes claim-in { from { transform: scale(.3) translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes claim-pulse { to { box-shadow: 0 3px 0 #2a7a3a, 0 0 12px #4fd463; } }
+
+/* Art session frames (art/ui/mail_ping.png, claim_box.png): 9-slice, 16px borders at 1x shown at 32px */
+#mailping { background: none; border-radius: 0; box-shadow: 0 6px 0 #160a2866; border: 32px solid transparent; border-image: url(../art/ui/mail_ping.png) 16 fill / 32px round; image-rendering: pixelated; padding: 0; }
+#mailping > div { margin: -16px -14px; }
+#mailping > div + div { margin-top: 18px; }
+#mailping .mp-top { font: 14px Impact, sans-serif; color: #160a28; letter-spacing: 1px; }
+#mailping .mp-who { color: #160a28; -webkit-text-stroke: 0; font-size: 18px; }
+#mailping .mp-subj, #mailping .mp-hint { color: #3c3250; }
+.claim { background: none; border-radius: 0; box-shadow: 0 5px 0 #160a2866; border: 32px solid transparent; border-image: url(../art/ui/claim_box.png) 16 fill / 32px stretch; image-rendering: pixelated; padding: 0; margin: 0; }
+.claim > * { margin: -20px 0; }
+.claim small { color: #96f08c; font: 13px Impact, sans-serif; }
+.claim b { font: 20px Consolas, monospace; font-weight: bold; color: #e8e8f0; -webkit-text-stroke: 0; }
+.claim span { color: #b8d8b8; }
+.claim button { border: 14px solid transparent; border-image: url(../art/window_kit/btn_primary_idle.png) 14 fill / 14px stretch; background: none; box-shadow: none; padding: 0 4px; color: #fff; -webkit-text-stroke: 1.5px #160a28; paint-order: stroke fill; border-radius: 0; animation: none; margin: -20px 0 -20px 6px; }
+.claim button:hover { background: none; border-image-source: url(../art/window_kit/btn_primary_hover.png); }
+.claim button:active { transform: none; border-image-source: url(../art/window_kit/btn_primary_pressed.png); }
+/* inset fix: thin real border, frame art drawn 16px outside it (border-image-outset) so text has room */
+#mailping { border: 16px solid transparent; border-image: url(../art/ui/mail_ping.png) 16 fill / 32px / 12px round; }
+#mailping > div, #mailping > div + div { margin: 0; }
+#mailping .mp-who { line-height: 1.1; }
+.claim { border: 16px solid transparent; border-image: url(../art/ui/claim_box.png) 16 fill / 32px / 10px stretch; margin: 10px; row-gap: 0; }
+.claim > * { margin: 0; }
+.claim b { line-height: 1.2; }
+.claim button { margin: 0 0 0 8px; }
+/* Owner: "Open the Mind tree" was hard to read (dark text + dark outline on orange). White text, bigger. */
+#ask button:first-child { color: #fff; -webkit-text-stroke: 2px #160a28; font-size: 16px; letter-spacing: .5px; }

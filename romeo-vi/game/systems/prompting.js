@@ -30,6 +30,7 @@ function weightedPick(items, weight) {
 }
 
 export function createPrompting({ state, tuning, prompts, words, isms, focus, ideas }) {
+  const hooks = {}; // bonus(): Delegate Code multiplier (main.js)
   const opening = prompts
     .filter(p => p.section.startsWith('Opening'))
     .sort((a, b) => Number(a.order) - Number(b.order));
@@ -94,9 +95,11 @@ export function createPrompting({ state, tuning, prompts, words, isms, focus, id
     const p = current();
     state.chat.push({ who: 'romeo', text: p.text });
     state.uniquePrompts[p.text] = 1;
-    state.tokens += Math.round(randomBetween(tuning.tokens_per_prompt_min, tuning.tokens_per_prompt_max) * (ideas?.mult('tokens_per_prompt') ?? 1));
+    // DELEGATE CODE (Shop): +delegate_bonus_per_bot for every bot out working.
+    const boost = hooks.bonus?.() ?? 1;
+    state.tokens += Math.round(randomBetween(tuning.tokens_per_prompt_min, tuning.tokens_per_prompt_max) * (ideas?.mult('tokens_per_prompt') ?? 1) * boost);
     state.promptsSent += 1;
-    state.promptBank += 1;
+    state.promptBank += boost;
     state.clockPrompts += 1;
     state.cooldownLength = cooldownSeconds();
     state.cooldownUntil = now + state.cooldownLength * 1000;
@@ -112,5 +115,5 @@ export function createPrompting({ state, tuning, prompts, words, isms, focus, id
   // A fresh template prompt that doesn't touch the one being typed (AUTO uses it).
   const randomPrompt = () => templatePrompt();
 
-  return { current, send, cooldownSeconds, randomPrompt };
+  return { hooks, current, send, cooldownSeconds, randomPrompt };
 }

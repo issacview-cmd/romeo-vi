@@ -47,7 +47,7 @@ export function createTexts({ state, tuning, rows, economy, busy, onMail }) {
     box.replaceChildren(el('mp-top', 'NEW EMAIL'), el('mp-who', t.who.toUpperCase()), el('mp-subj', subjectOf(body)), el('mp-hint', `${unread()} unread · check Email on the PC`));
     box.hidden = false;
     box.classList.remove('out');
-    globalThis.sfx?.play('ui_hover', { volume: 0.9 });
+    globalThis.sfx?.play('mail_ping', { volume: 0.8 });
     setTimeout(() => box.classList.add('out'), 4500);
     setTimeout(() => { box.hidden = true; }, 4900);
     onMail?.();

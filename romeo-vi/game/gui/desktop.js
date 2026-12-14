@@ -46,7 +46,8 @@ export function createDesktop({ economy, diary, ideas: ideasRef, state, tuning, 
       img.onload = () => art.replaceChildren(img);
       img.src = `../art/desktop/icon_${ic.id}.png`;
       const n = ic.app === 'email' ? (state.inbox || []).filter(m => !m.read).length : 0;
-      b.append(art, el('span', 'desk-name', ic.name));
+      const label = ic.id === 'vibe' && globalThis.romeoDelegate?.delegating() ? 'Delegate Code' : ic.name;
+      b.append(art, el('span', 'desk-name', label));
       if (n) b.append(el('span', 'desk-badge', String(n))); // unread emails
       b.onclick = () => open(ic);
       list.append(b);
