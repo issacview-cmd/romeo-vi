@@ -1,0 +1,509 @@
+{
+ "_about": "ROOM LAYOUT: rooms sit side by side in one world, in pixels (32 = one tile). Objects are placed by their bottom-left corner. Objects with a click get a label and an action.",
+ "tile": 32,
+ "doorway_y": 176,
+ "rooms": [
+  {
+   "id": "main",
+   "name": "Romeo's bunker",
+   "x": 0,
+   "y": 0,
+   "w": 12,
+   "h": 8,
+   "floor": "floor_concrete",
+   "wall": "wall_brick",
+   "door": "door_vault",
+   "door_x": 1,
+   "romeo_home": [
+    136,
+    128
+   ],
+   "objects": [
+    {
+     "sprite": "bed",
+     "x": 4,
+     "y": 256,
+     "action": "nap",
+     "label": "Bed"
+    },
+    {
+     "sprite": "controller",
+     "x": 44,
+     "y": 226,
+     "depth": 249
+    },
+    {
+     "sprite": "chair",
+     "x": 224,
+     "y": 88
+    },
+    {
+     "sprite": "fridge",
+     "x": 352,
+     "y": 76
+    },
+    {
+     "sprite": "soda_a",
+     "x": 224,
+     "y": 100
+    },
+    {
+     "sprite": "soda_b",
+     "x": 234,
+     "y": 100
+    },
+    {
+     "sprite": "soda_a",
+     "x": 232,
+     "y": 104
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 64,
+     "y": 96
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 104,
+     "y": 96
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 100,
+     "y": 168
+    },
+    {
+     "sprite": "agent_manager",
+     "x": 160,
+     "y": 72,
+     "depth": 165,
+     "action": "open_pc",
+     "label": "Use PC"
+    },
+    {
+     "sprite": "desk",
+     "x": 156,
+     "y": 96,
+     "action": "open_pc",
+     "label": "Use PC"
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 220,
+     "y": 168
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 100,
+     "y": 228
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 220,
+     "y": 224
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 296,
+     "y": 96
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 252,
+     "y": 96
+    },
+    {
+     "sprite": "ph_desk",
+     "x": 100,
+     "y": 164
+    },
+    {
+     "sprite": "ph_desk",
+     "x": 100,
+     "y": 224
+    },
+    {
+     "sprite": "ph_desk",
+     "x": 220,
+     "y": 164
+    },
+    {
+     "sprite": "ph_desk",
+     "x": 220,
+     "y": 220
+    },
+    {
+     "sprite": "ph_unlock_server",
+     "x": 0,
+     "y": 64
+    },
+    {
+     "sprite": "soda_b",
+     "x": 224,
+     "y": 148,
+     "depth": 219
+    },
+    {
+     "sprite": "soda_a",
+     "x": 152,
+     "y": 136,
+     "depth": 169
+    },
+    {
+     "sprite": "fridge",
+     "x": 320,
+     "y": 76
+    },
+    {
+     "sprite": "workshop_furn_087",
+     "x": 360,
+     "y": 140
+    },
+    {
+     "sprite": "workshop_furn_086",
+     "x": 372,
+     "y": 180
+    },
+    {
+     "sprite": "workshop_furn_086",
+     "x": 372,
+     "y": 224
+    },
+    {
+     "sprite": "workshop_furn_089",
+     "x": 148,
+     "y": 136,
+     "depth": 169
+    },
+    {
+     "sprite": "workshop_furn_094",
+     "x": 108,
+     "y": 192,
+     "depth": 229
+    },
+    {
+     "sprite": "workshop_furn_105",
+     "x": 160,
+     "y": 32
+    },
+    {
+     "sprite": "workshop_furn_127",
+     "x": 248,
+     "y": 52
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 80,
+     "y": 236
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 200,
+     "y": 172
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 208,
+     "y": 240
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 80,
+     "y": 172
+    },
+    {
+     "sprite": "ph_upgrade_pc",
+     "x": 88,
+     "y": 216
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 116,
+     "y": 144,
+     "depth": 169
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 236,
+     "y": 140,
+     "depth": 169
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 112,
+     "y": 200,
+     "depth": 229
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 236,
+     "y": 200,
+     "depth": 225
+    },
+    {
+     "sprite": "ph_bot",
+     "x": 64,
+     "y": 96
+    },
+    {
+     "sprite": "ph_bot",
+     "x": 104,
+     "y": 96
+    },
+    {
+     "sprite": "ph_bot",
+     "x": 252,
+     "y": 96
+    },
+    {
+     "sprite": "ph_bot",
+     "x": 296,
+     "y": 96
+    },
+    {
+     "sprite": "tv",
+     "x": 4,
+     "y": 184,
+     "depth": 217
+    },
+    {
+     "sprite": "workshop_furn_006",
+     "x": 4,
+     "y": 208
+    }
+   ]
+  },
+  {
+   "id": "compute_1",
+   "name": "Server room",
+   "x": 416,
+   "y": 0,
+   "w": 10,
+   "h": 8,
+   "floor": "floor_grate",
+   "wall": "wall_corrugated",
+   "door": "door_metal",
+   "door_x": 0,
+   "romeo_home": [
+    160,
+    180
+   ],
+   "objects": [
+    {
+     "sprite": "workshop_furn_008",
+     "x": 70,
+     "y": 168
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 86,
+     "y": 144,
+     "depth": 169
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 98,
+     "y": 172
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 190,
+     "y": 168
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 206,
+     "y": 144,
+     "depth": 169
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 218,
+     "y": 172
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 70,
+     "y": 228
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 86,
+     "y": 204,
+     "depth": 229
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 98,
+     "y": 232
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 190,
+     "y": 228
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 206,
+     "y": 204,
+     "depth": 229
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 218,
+     "y": 232
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 40,
+     "y": 96
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 80,
+     "y": 96
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 200,
+     "y": 96
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 244,
+     "y": 96
+    },
+    {
+     "sprite": "ph_unlock_server",
+     "x": 224,
+     "y": 64
+    }
+   ]
+  },
+  {
+   "id": "compute_2",
+   "name": "Big server room",
+   "x": 768,
+   "y": 0,
+   "w": 12,
+   "h": 8,
+   "floor": "floor_grate",
+   "wall": "wall_corrugated",
+   "door": "door_metal",
+   "door_x": 0,
+   "romeo_home": [
+    190,
+    180
+   ],
+   "objects": [
+    {
+     "sprite": "workshop_furn_008",
+     "x": 100,
+     "y": 168
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 116,
+     "y": 144,
+     "depth": 169
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 128,
+     "y": 172
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 220,
+     "y": 168
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 236,
+     "y": 144,
+     "depth": 169
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 248,
+     "y": 172
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 100,
+     "y": 228
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 116,
+     "y": 204,
+     "depth": 229
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 128,
+     "y": 232
+    },
+    {
+     "sprite": "workshop_furn_008",
+     "x": 220,
+     "y": 228
+    },
+    {
+     "sprite": "agent_intern",
+     "x": 236,
+     "y": 204,
+     "depth": 229
+    },
+    {
+     "sprite": "ph_buy_bots",
+     "x": 248,
+     "y": 232
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 64,
+     "y": 96
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 104,
+     "y": 96
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 252,
+     "y": 96
+    },
+    {
+     "sprite": "ph_charger",
+     "x": 296,
+     "y": 96
+    },
+    {
+     "sprite": "ph_unlock_server",
+     "x": 288,
+     "y": 64
+    }
+   ]
+  }
+ ],
+ "agent_spots": {
+  "agent_intern": [
+   252,
+   96
+  ],
+  "agent_junior": [
+   288,
+   96
+  ],
+  "agent_senior": [
+   252,
+   140
+  ],
+  "agent_manager": [
+   288,
+   140
+  ]
+ }
+}

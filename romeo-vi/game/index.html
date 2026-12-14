@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROMEO VI: Scope Creep Edition</title>
+<link rel="icon" href="../art/title/favicon.ico">
+  <link rel="icon" type="image/png" sizes="512x512" href="../art/title/icon_512.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- TITLE SCREEN (gui/title.js): art/title/title_bg.png, logo, a random splash line, Start -->
+  <div id="title" hidden>
+    <div class="logo-wrap">
+      <img class="logo" src="../art/title/romeo_vi_logo_clean.png" alt="ROMEO VI">
+      <span id="splash"></span>
+    </div>
+    <img id="start" src="../art/title/start_button_idle.png" alt="Start">
+  </div>
+  <header id="hud">
+    <div class="left">
+      <div class="title">ROMEO VI <span>Scope Creep Edition</span></div>
+      <div class="money"><b id="money">$0</b> <small id="card"></small></div>
+      <div class="focus">
+        <span class="label">Focus <b id="focus-value">100</b></span>
+        <div class="bar"><div id="focus-green"></div><div id="focus-gold"></div></div>
+        <div id="focus-dots"></div>
+        <button id="smoke" class="small">Smoke a joint (0)</button>
+      </div>
+      <div id="debuffs"></div>
+    </div>
+    <div class="side"><b id="day">Day 1</b><small id="sent"></small></div>
+  </header>
+
+  <main id="stage">
+    <canvas id="room"></canvas>
+
+    <!-- WELCOME BACK: what Prompt + did while the game was closed, as an AI approval (main.js) -->
+    <section id="welcome" hidden>
+      <div class="titlebar"><span class="wb-title"><img class="win-icon" src="../art/desktop/icon_vibe.png" alt="">WHILE YOU WERE GONE</span></div>
+      <div class="wb-body">
+        <img class="wb-romeo" src="../art/moments/romeo_welcome.png" alt="">
+        <p class="wb-intro"></p>
+      </div>
+      <pre class="wb-diff"></pre>
+      <p class="wb-ask">Approve all changes?</p>
+      <div class="wb-btns">
+        <div><button class="wb-yes">APPROVE</button><img src="../art/keys/key_space_confirm_idle.png" alt="Space"></div>
+        <div><button class="wb-no">APPROVE ANYWAY</button><img src="../art/keys/key_esc_idle.png" alt="Esc"></div>
+      </div>
+    </section>
+
+    <!-- BAKED: results card after the baseball mini game (gui/baseball.js) -->
+    <section id="baked" hidden>
+      <div class="baked-title">BAKED</div>
+      <img class="baked-romeo" src="../art/moments/romeo_baked.png" alt="">
+      <div class="baked-gain"></div>
+      <div class="baked-stats"></div>
+      <div class="baked-line"></div>
+      <div class="baked-go"><img src="../art/keys/key_space_confirm_idle.png" alt="Space"> Back to work</div>
+    </section>
+
+    <!-- BASEBALL: smoking mini game, beside the room while he smokes (gui/baseball.js) -->
+    <!-- LEFT COLUMN: baseball (while smoking) + live KPIs (gui/sidebar.js) -->
+    <div id="sidecol">
+      <!-- PORTRAIT: Romeo's face, mood follows the game (gui/portrait.js) -->
+      <div id="portrait"><img class="pt-face" alt=""><img class="pt-frame" src="../art/ui/portrait_frame.png" alt=""></div>
+      <div class="tokens" id="tokbox"><b id="tokens">0</b><small>tokens burned</small><small id="rate"></small></div>
+      <button id="joint-btn" hidden title="Smoke a joint: starts the baseball mini game"><img alt="Joint"><small></small></button>
+      <!-- ROOM MAP: live mini map, click a room to walk there (gui/minimap.js) -->
+      <div id="mapbox"><div class="kp-title">MAP</div><canvas id="minimap" width="228" height="60"></canvas></div>
+      <div id="kpanel"></div>
+    </div>
+    <!-- RIGHT COLUMN: the joint / baseball mini game while smoking (gui/baseball.js) -->
+    <div id="rightcol">
+      <aside id="baseball" hidden>
+        <div class="bb-title">BASEBALL</div>
+        <canvas width="220" height="64"></canvas>
+        <div class="bb-label">INHALE: press SPACE in the green</div>
+        <div class="bb-meter"><div class="bb-zone"></div><div class="bb-marker"></div></div>
+        <div class="bb-strikes"><i></i><i></i><i></i></div>
+        <div class="bb-streak">x1.0</div>
+        <div class="bb-gain"></div>
+        <div class="bb-total"></div>
+      </aside>
+    </div>
+    <div id="tip" hidden></div>
+
+    <!-- ROMEO'S PC: the RomeOS desktop (gui/desktop.js) and its apps (gui/pc.js) -->
+    <section id="pc" hidden>
+      <div id="desktop">
+        <div id="desk-icons"></div>
+        <div id="desk-term"></div>
+        <div id="appwin" hidden>
+          <div class="titlebar"><span id="appwin-title"></span><button id="app-close" aria-label="Close app">×</button></div>
+          <div class="app-pane" id="app-chat">
+            <div id="log"></div>
+            <div id="thinking">Thinking<span id="thinking-dots">.</span></div>
+            <div class="composer">
+              <div id="promptbox"></div>
+              <button id="auto-btn" class="small" hidden>AUTO</button>
+              <button id="vibe"><span id="vibe-fill"></span><span class="label">Vibe code</span></button>
+            </div>
+          </div>
+          <div class="app-pane store" id="app-shop" hidden></div>
+          <div class="app-pane store" id="app-kpis" hidden></div>
+          <div class="app-pane store" id="app-settings" hidden></div>
+          <div class="app-pane store" id="app-abandoned" hidden></div>
+          <div class="app-pane store" id="app-calendar" hidden></div>
+          <div class="app-pane store" id="app-email" hidden></div>
+        </div>
+      </div>
+      <div id="taskbar">
+        <span class="start">RomeOS</span>
+        <span id="task-app"></span>
+        <span id="task-clock"></span>
+        <button id="pc-close">Log off (Esc)</button>
+      </div>
+    </section>
+
+    <!-- MIND TREE (gui/mind.js), opened from the bed -->
+    <section id="mind" hidden>
+      <div class="titlebar">
+        <span class="mind-title"><img class="win-icon" src="../art/desktop/icon_consider.png" alt=""><span class="mind-name">MIND TREE</span></span>
+        <button id="mind-close" aria-label="Close">×</button>
+      </div>
+      <nav id="mind-tabs"></nav>
+      <div id="mind-body" class="store"></div>
+    </section>
+
+    <!-- UPGRADE STATION (gui/station.js) -->
+    <section id="station" hidden>
+      <div class="titlebar">
+        <nav>
+          <button class="st-tab on" data-tab="pc">Computers</button>
+          <button class="st-tab" data-tab="bot">Bots</button>
+        </nav>
+        <button id="station-close" aria-label="Close">×</button>
+      </div>
+      <div id="station-body" class="store"></div>
+    </section>
+
+    <section id="ask" hidden><h3></h3><p></p><div><button></button><button></button></div></section>
+  </main>
+
+  <footer><span class="hint">WASD: walk · Space: use · Esc: say no / close · G: developer grid</span><button id="refresh">Refresh</button><button id="to-editor">Room editor</button><button id="wipe">Wipe save</button></footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

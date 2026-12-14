@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ROMEO VI: Room editor</title>
+<link rel="icon" href="../art/title/favicon.ico">
+<link rel="stylesheet" href="editor/editor.css">
+</head>
+<body>
+<!-- ROOM EDITOR: move things around, add art from the library, add rooms, then Save.
+     Save writes data/rooms.json and data/sprites.json. Refresh the game to see it. -->
+<header>
+  <b>ROMEO VI</b> <span class="muted">room editor</span>
+  <label>Room <select id="room-pick"></select></label>
+  <button id="add-room">+ Add room</button>
+  <label>Snap <select id="snap"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option></select> px</label>
+  <label><input type="checkbox" id="show-grid" checked> Grid</label>
+  <span class="spacer"></span>
+  <button id="back">Back to game</button>
+  <span id="status" class="muted"></span>
+  <button id="undo" title="Ctrl+Z">Undo</button>
+  <button id="save" class="gold" title="Ctrl+S">Save</button>
+</header>
+
+<main>
+  <aside id="library">
+    <nav>
+      <button class="tab on" data-lib="game">In the game</button>
+      <button class="tab" data-lib="art">All art</button>
+    </nav>
+    <div id="lib-art-filters" hidden>
+      <select id="lib-folder"></select>
+      <input id="lib-search" placeholder="Search file names">
+    </div>
+    <p class="muted hint">Click something to put it in the room.</p>
+    <div id="lib-grid"></div>
+  </aside>
+
+  <section id="stage">
+    <canvas id="view"></canvas>
+    <!-- Buttons that sit beside the selected thing -->
+    <div id="obj-tools" hidden>
+      <button id="tool-flip" title="Flip left/right (F)">⇋</button>
+      <button id="tool-up" title="Layer up (+)">+</button>
+      <button id="tool-down" title="Layer down (−)">−</button>
+    </div>
+  </section>
+
+  <aside id="props">
+    <h3>Selected</h3>
+    <div id="obj-props"><p class="muted">Click something in the room.<br>Drag to move. Arrow keys nudge (Shift = 8px).<br>Delete removes it. Ctrl+D copies it.<br>F flips it. + / − moves it a layer up or down.</p></div>
+    <h3>Room</h3>
+    <div id="room-props"></div>
+    <h3>Markers</h3>
+    <p class="muted">Cyan = where Romeo stands.<br>Orange = where agent PCs go (main room). Drag them too.</p>
+  </aside>
+</main>
+
+<script type="module" src="editor/editor.js"></script>
+</body>
+</html>

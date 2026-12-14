@@ -1,0 +1,44 @@
+/* ROOM EDITOR look: same dark style as the game. */
+:root { --bg: #0e0f14; --panel: #171923; --line: #2a2d3d; --text: #e6e6ea; --muted: #8b8fa3; --gold: #f2c94c; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 13px Consolas, monospace; }
+header { display: flex; gap: 14px; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header b { color: var(--gold); }
+.spacer { flex: 1; }
+.muted { color: var(--muted); }
+button, select, input { font: inherit; color: var(--text); background: #222536; border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--gold); }
+button.gold { background: var(--gold); color: #111; font-weight: bold; }
+button.danger:hover { border-color: #e55; color: #f88; }
+main { flex: 1; display: flex; min-height: 0; }
+
+/* Library (left) */
+#library { width: 280px; display: flex; flex-direction: column; background: var(--panel); border-right: 1px solid var(--line); }
+#library nav { display: flex; }
+#library .tab { flex: 1; border-radius: 0; border: 0; border-bottom: 2px solid transparent; background: none; padding: 8px; }
+#library .tab.on { border-bottom-color: var(--gold); color: var(--gold); }
+#lib-art-filters[hidden] { display: none; }
+#lib-art-filters { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+.hint { margin: 6px 8px; }
+#lib-grid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; align-content: start; }
+.lib-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; background: #10121a; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.lib-item:hover { border-color: var(--gold); }
+.lib-item canvas, .lib-item img { max-width: 64px; max-height: 64px; image-rendering: pixelated; }
+.lib-item span { font-size: 10px; color: var(--muted); word-break: break-all; text-align: center; }
+
+/* Room view (middle) */
+#stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; }
+#view { image-rendering: pixelated; }
+
+/* Properties (right) */
+#props { width: 260px; padding: 8px 12px; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--line); }
+#props h3 { margin: 14px 0 6px; color: var(--gold); font-size: 13px; }
+.field { display: grid; grid-template-columns: 90px 1fr; gap: 6px; align-items: center; margin: 4px 0; }
+.field input, .field select { width: 100%; }
+.row { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+
+/* Buttons beside the selected thing */
+#obj-tools { position: absolute; display: flex; flex-direction: column; gap: 3px; z-index: 2; }
+#obj-tools[hidden] { display: none; }
+#obj-tools button { width: 28px; height: 28px; padding: 0; font-size: 15px; font-weight: bold; background: #222536ee; }

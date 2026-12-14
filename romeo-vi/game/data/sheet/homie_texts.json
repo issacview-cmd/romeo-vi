@@ -1,0 +1,29 @@
+{
+ "range": "'Homie texts'!A1:G24",
+ "values": [
+  ["ID", "Who", "Text ({net} = net worth: cash minus card, {spent} = money spent so far)", "Romeo replies (one picked, split with |)", "Weight", "Unlock rule (for the code)", "Source"],
+  ["jonas_1", "Jonas", "bro you cant just tell the AI to make the game", "watch me|i literally can", "1", "start", "Owner"],
+  ["jonas_2", "Jonas", "do you even read the code it writes", "the AI reads it|why would i", "1", "start", "Owner"],
+  ["jonas_3", "Jonas", "thats not programming thats asking nicely", "asking nicely IS programming now|pls is a keyword", "1", "start", "Owner"],
+  ["jonas_4", "Jonas", "it said youre absolutely right to you like 40 times today", "because i am|it knows", "1", "prompts>=40", "Owner"],
+  ["jonas_5", "Jonas", "you're paying a robot to take your job", "its not a job its a vision", "1", "prompts>=80", "Owner"],
+  ["jonas_6", "Jonas", "what happens when the AI goes down", "i'll prompt harder", "1", "prompts>=150", "Owner"],
+  ["issac_1", "Issac", "this game is never coming out lol", "who cares hes a hater|ok hater", "1", "start", "Owner"],
+  ["issac_2", "Issac", "gta 6 is gonna drop before this", "issac is a fucking hater|hater detected", "1", "start", "Owner"],
+  ["issac_3", "Issac", "how many rewrites is this now", "ignore him hes a hater|counting is for haters", "1", "prompts>=40", "Owner"],
+  ["issac_4", "Issac", "my game is better and i havent even started it", "lmao hater|thats the hater talking", "1", "prompts>=80", "Owner"],
+  ["issac_5", "Issac", "cant wait for ROMEO VII when you abandon this one", "blocked (not really)|who cares hes a hater", "1", "prompts>=150", "Owner"],
+  ["issac_6", "Issac", "is the cube still a cube", "hater", "1", "prompts>=250", "Owner"],
+  ["justin_1", "Justin", "is there gonna be anything in the game for me", "maybe in the dlc|added to the backlog", "1", "start", "Owner"],
+  ["justin_2", "Justin", "can i be in the game", "youre in ROMEO VII|ill tell the AI", "1", "start", "Owner"],
+  ["justin_3", "Justin", "put me in the game. i can be a horse", "the horses are full|theres a waitlist", "1", "prompts>=60", "Owner"],
+  ["justin_4", "Justin", "do i get a character or nah", "you get a mention|nah", "1", "prompts>=120", "Owner"],
+  ["justin_5", "Justin", "saw my name in a prompt. thats it??", "thats a lot actually", "1", "prompts>=200", "Owner"],
+  ["kshawn_1", "Kshawn", "how much have you spent on this project", "like {spent}. its an investment", "1", "start", "Owner"],
+  ["kshawn_2", "Kshawn", "bro your net worth is {net}", "net worth is a mindset|its going up soon", "1.5", "start", "Owner"],
+  ["kshawn_3", "Kshawn", "{net} net worth and you bought another computer??", "the computer makes the money back|trust", "1", "prompts>=60", "Owner"],
+  ["kshawn_4", "Kshawn", "are you spending rent money on tokens", "rent is temporary. tokens are forever", "1", "prompts>=100", "Owner"],
+  ["kshawn_5", "Kshawn", "you spent {spent} on a game nobody can play yet", "yet", "1", "prompts>=200", "Owner"],
+  ["paul_1", "Paul", "yo i saw my name in your prompts", "you're a feature now", "0.5", "prompts>=30", "Claude"]
+ ]
+}

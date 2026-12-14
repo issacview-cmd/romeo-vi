@@ -1,0 +1,717 @@
+{
+ "range": "'Word lists'!A1:F89",
+ "values": [
+  [
+   "Word",
+   "List",
+   "KPI counter",
+   "Source",
+   "Weight",
+   "Unlock rule"
+  ],
+  [
+   "the horses",
+   "System",
+   "Horse changes",
+   "Owner",
+   "4",
+   ""
+  ],
+  [
+   "the weather",
+   "System",
+   "Weather changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "crime",
+   "System",
+   "Crime changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "taxes",
+   "System",
+   "Tax changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the minimap",
+   "System",
+   "Minimaps",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "NPC dreams",
+   "System",
+   "NPC dreams",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the fishing",
+   "System",
+   "Fishing changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the menus",
+   "System",
+   "Menu changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "gravity",
+   "System",
+   "Gravity changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the economy",
+   "System",
+   "Economy changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the radio",
+   "System",
+   "Radio stations",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the police",
+   "System",
+   "Police changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "traffic",
+   "System",
+   "Traffic changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the cars",
+   "System",
+   "Cars",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the sky",
+   "System",
+   "Skies",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the water",
+   "System",
+   "Water changes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the lighting",
+   "System",
+   "Lighting passes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the cutscenes",
+   "System",
+   "Cutscenes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the tutorial",
+   "System",
+   "Tutorials",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the save system",
+   "System",
+   "Save systems",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the inventory",
+   "System",
+   "Inventories",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the dialogue",
+   "System",
+   "Dialogue lines",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the soundtrack",
+   "System",
+   "Songs",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the loading screen",
+   "System",
+   "Loading screens",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the textures",
+   "System",
+   "Textures textured",
+   "Owner",
+   "2",
+   ""
+  ],
+  [
+   "taxes",
+   "Feature",
+   "Taxes added",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a battle pass",
+   "Feature",
+   "Battle passes",
+   "Claude",
+   "2",
+   ""
+  ],
+  [
+   "emotions",
+   "Feature",
+   "Emotions",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a dating sim",
+   "Feature",
+   "Dating sims",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "permadeath",
+   "Feature",
+   "Permadeaths",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "crypto",
+   "Feature",
+   "Cryptos",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a second map",
+   "Feature",
+   "Maps",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "NFTs",
+   "Feature",
+   "NFTs",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a podcast",
+   "Feature",
+   "Podcasts",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "horses",
+   "Feature",
+   "Horses added",
+   "Owner",
+   "4",
+   ""
+  ],
+  [
+   "a fishing minigame",
+   "Feature",
+   "Fishing minigames",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a vista",
+   "Feature",
+   "Vistas",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "a new operating system",
+   "Feature",
+   "New operating systems created",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "a skill tree",
+   "Feature",
+   "Skill trees",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "loot boxes",
+   "Feature",
+   "Loot boxes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a crafting system",
+   "Feature",
+   "Crafting systems",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "pets",
+   "Feature",
+   "Pets",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a stock market",
+   "Feature",
+   "Stock markets",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "voice chat",
+   "Feature",
+   "Voice chats",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a cooking minigame",
+   "Feature",
+   "Cooking minigames",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a karaoke bar",
+   "Feature",
+   "Karaoke bars",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a Tekken mode",
+   "Feature",
+   "Tekken modes",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a Puyo minigame",
+   "Feature",
+   "Puyo minigames",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a main menu",
+   "Feature",
+   "Main menus",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a playable level",
+   "Feature",
+   "Playable levels",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "emotional",
+   "Adjective",
+   "Emotional things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "procedural",
+   "Adjective",
+   "Procedural things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "sentient",
+   "Adjective",
+   "Sentient things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "photorealistic",
+   "Adjective",
+   "Photorealistic things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "cinematic",
+   "Adjective",
+   "Cinematic things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "haunted",
+   "Adjective",
+   "Haunted things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "open-world",
+   "Adjective",
+   "Open-world things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "unionized",
+   "Adjective",
+   "Unionized things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "recursive",
+   "Adjective",
+   "Recursive things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "bot-powered",
+   "Adjective",
+   "Bot-powered things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "gritty",
+   "Adjective",
+   "Gritty things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "wholesome",
+   "Adjective",
+   "Wholesome things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "infinite",
+   "Adjective",
+   "Infinite things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "self-aware",
+   "Adjective",
+   "Self-aware things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "textured",
+   "Adjective",
+   "Textures textured",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "decentralized",
+   "Adjective",
+   "Decentralized things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "military-grade",
+   "Adjective",
+   "Military-grade things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "seasonal",
+   "Adjective",
+   "Seasonal things",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "bots",
+   "Buzzword",
+   "Rewrites using bots",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "blockchain",
+   "Buzzword",
+   "Rewrites using blockchain",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "the cloud",
+   "Buzzword",
+   "Rewrites using the cloud",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "machine learning",
+   "Buzzword",
+   "Rewrites using machine learning",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "microservices",
+   "Buzzword",
+   "Rewrites using microservices",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a neural net",
+   "Buzzword",
+   "Rewrites using a neural net",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "quantum",
+   "Buzzword",
+   "Rewrites using quantum",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "vibes",
+   "Buzzword",
+   "Rewrites using vibes",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "Rust",
+   "Buzzword",
+   "Rewrites using Rust",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a new framework",
+   "Buzzword",
+   "Rewrites using a new framework",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "ray tracing",
+   "Buzzword",
+   "Rewrites using ray tracing",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "a custom engine",
+   "Buzzword",
+   "Rewrites using a custom engine",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "my own OS",
+   "Buzzword",
+   "Rewrites using my own OS",
+   "Claude",
+   "1",
+   ""
+  ],
+  [
+   "recursion",
+   "Buzzword",
+   "Rewrites using recursion",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "Issac",
+   "Homie",
+   "Times Issac was mentioned",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "Paul",
+   "Homie",
+   "Times Paul was mentioned",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "Jonas",
+   "Homie",
+   "Times Jonas was mentioned",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "Josh",
+   "Homie",
+   "Times Josh was mentioned",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "Kshawn",
+   "Homie",
+   "Times Kshawn was mentioned",
+   "Owner",
+   "1",
+   ""
+  ],
+  [
+   "Justin",
+   "Homie",
+   "Times Justin was mentioned",
+   "Owner",
+   "1",
+   ""
+  ]
+ ]
+}

@@ -1,0 +1,347 @@
+{
+  "_about": "ART MAP: every sprite the game draws, by ID. Swap art by changing a path here. crop = [x, y, w, h] on the sheet. scale shrinks or grows it. placeholder: true = an outline for planning in the room editor; the game does not draw it.",
+  "romeo_walk": {
+    "file": "romeo-vi/art/romeo/romeo_walk_72.png",
+    "cell": 72,
+    "frames": 4,
+    "scale": 1
+  },
+  "romeo_idle": {
+    "file": "romeo-vi/art/romeo/romeo_idle_72.png",
+    "cell": 72,
+    "frames": 4,
+    "scale": 1
+  },
+  "wall_brick": {
+    "file": "asset-library/PostApoc_Workshop/PostApoc_Workshop/PostApoc_Workshop_RoomTiles.png",
+    "crop": [
+      128,
+      224,
+      32,
+      64
+    ]
+  },
+  "floor_concrete": {
+    "file": "asset-library/PostApoc_Workshop/PostApoc_Workshop/PostApoc_Workshop.png",
+    "crop": [
+      192,
+      384,
+      32,
+      64
+    ]
+  },
+  "wall_corrugated": {
+    "file": "asset-library/Post_Apoc_Shelter_-_Asset_Pack/Post Apoc Shelter - Asset Pack/Post Apoc - Shelter 32x32 Grid/Shelter_Walls_32x32.png",
+    "crop": [
+      32,
+      320,
+      32,
+      64
+    ]
+  },
+  "floor_grate": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_156.png"
+  },
+  "door_vault": {
+    "file": "asset-library/Post_Apoc_Shelter_-_Asset_Pack/Post Apoc Shelter - Asset Pack/Post Apoc - Shelter 32x32 Grid/Shelter_Walls_32x32.png",
+    "crop": [
+      32,
+      232,
+      32,
+      56
+    ]
+  },
+  "door_metal": {
+    "file": "asset-library/Post_Apoc_Shelter_-_Asset_Pack/Post Apoc Shelter - Asset Pack/Post Apoc - Shelter 32x32 Grid/Shelter_Walls_32x32.png",
+    "crop": [
+      64,
+      232,
+      32,
+      56
+    ]
+  },
+  "rug": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_140.png"
+  },
+  "desk": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_000.png"
+  },
+  "monitor": {
+    "file": "asset-library/electronics/sliced/set1/elec1_014.png",
+    "scale": 0.5
+  },
+  "tv": {
+    "file": "asset-library/electronics/sliced/set1/elec1_014.png",
+    "scale": 0.5
+  },
+  "chair": {
+    "file": "asset-library/Post_Apoc_Shelter_-_Asset_Pack/sliced/furniture/shelter_furn_093.png"
+  },
+  "fridge": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_049.png"
+  },
+  "soda_a": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_031.png"
+  },
+  "soda_b": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_039.png"
+  },
+  "controller": {
+    "file": "asset-library/electronics/sliced/set1/elec1_018.png",
+    "scale": 0.5
+  },
+  "agent_intern": {
+    "file": "asset-library/OldComps/OldComps/ti-99-4a.gif"
+  },
+  "agent_junior": {
+    "file": "asset-library/OldComps/OldComps/pet2001-8.gif"
+  },
+  "agent_senior": {
+    "file": "asset-library/OldComps/OldComps/84applemac.gif"
+  },
+  "agent_manager": {
+    "file": "asset-library/OldComps/OldComps/ibm5150.gif"
+  },
+  "bed": {
+    "file": "asset-library/Post_Apoc_Shelter_-_Asset_Pack/sliced/furniture/shelter_furn_122.png"
+  },
+  "ph_bot": {
+    "file": "romeo-vi/game/art/placeholders/ph_bot.png",
+    "placeholder": true
+  },
+  "ph_charger": {
+    "file": "romeo-vi/game/art/placeholders/ph_charger.png",
+    "placeholder": true
+  },
+  "ph_computer": {
+    "file": "romeo-vi/game/art/placeholders/ph_computer.png",
+    "placeholder": true
+  },
+  "ph_buy_bots": {
+    "file": "romeo-vi/game/art/placeholders/ph_buy_bots.png",
+    "placeholder": true
+  },
+  "ph_desk": {
+    "file": "romeo-vi/game/art/placeholders/ph_desk.png",
+    "placeholder": true
+  },
+  "ph_buy_desks": {
+    "file": "romeo-vi/game/art/placeholders/ph_buy_desks.png",
+    "placeholder": true
+  },
+  "ph_buy_computer": {
+    "file": "romeo-vi/game/art/placeholders/ph_buy_computer.png",
+    "placeholder": true
+  },
+  "ph_upgrade_pc": {
+    "file": "romeo-vi/game/art/placeholders/ph_upgrade_pc.png",
+    "placeholder": true
+  },
+  "ph_unlock_server": {
+    "file": "romeo-vi/game/art/placeholders/ph_unlock_server.png",
+    "placeholder": true
+  },
+  "workshop_furn_008": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_008.png"
+  },
+  "workshop_furn_087": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_087.png"
+  },
+  "workshop_furn_086": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_086.png"
+  },
+  "workshop_furn_089": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_089.png"
+  },
+  "workshop_furn_094": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_094.png"
+  },
+  "workshop_furn_105": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_105.png"
+  },
+  "workshop_furn_127": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_127.png"
+  },
+  "bot_walk": {
+    "file": "asset-library/Eris_Esras_Character_Template_4.2/16x16/16x16 Walk-Sheet.png",
+    "cell": 48,
+    "frames": 4
+  },
+  "bot_idle": {
+    "file": "asset-library/Eris_Esras_Character_Template_4.2/16x16/16x16 Idle-Sheet.png",
+    "cell": 48,
+    "frames": 4
+  },
+  "workshop_furn_006": {
+    "file": "asset-library/PostApoc_Workshop/sliced/furniture/workshop_furn_006.png"
+  },
+  "romeo_interact": {
+    "file": "romeo-vi/art/romeo/romeo_interact_72.png",
+    "cell": 72,
+    "frames": 4,
+    "scale": 1
+  },
+  "bot_idle_t1": {
+    "file": "romeo-vi/art/tiers/bot_idle_t1_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "bot_run_t1": {
+    "file": "romeo-vi/art/tiers/bot_run_t1_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "pc_ti99_t1": {
+    "file": "romeo-vi/art/tiers/pc_ti99_t1.png"
+  },
+  "pc_pet_t1": {
+    "file": "romeo-vi/art/tiers/pc_pet_t1.png"
+  },
+  "pc_mac_t1": {
+    "file": "romeo-vi/art/tiers/pc_mac_t1.png"
+  },
+  "pc_ibm_t1": {
+    "file": "romeo-vi/art/tiers/pc_ibm_t1.png"
+  },
+  "bot_idle_t2": {
+    "file": "romeo-vi/art/tiers/bot_idle_t2_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "bot_run_t2": {
+    "file": "romeo-vi/art/tiers/bot_run_t2_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "pc_ti99_t2": {
+    "file": "romeo-vi/art/tiers/pc_ti99_t2.png"
+  },
+  "pc_pet_t2": {
+    "file": "romeo-vi/art/tiers/pc_pet_t2.png"
+  },
+  "pc_mac_t2": {
+    "file": "romeo-vi/art/tiers/pc_mac_t2.png"
+  },
+  "pc_ibm_t2": {
+    "file": "romeo-vi/art/tiers/pc_ibm_t2.png"
+  },
+  "bot_idle_t3": {
+    "file": "romeo-vi/art/tiers/bot_idle_t3_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "bot_run_t3": {
+    "file": "romeo-vi/art/tiers/bot_run_t3_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "pc_ti99_t3": {
+    "file": "romeo-vi/art/tiers/pc_ti99_t3.png"
+  },
+  "pc_pet_t3": {
+    "file": "romeo-vi/art/tiers/pc_pet_t3.png"
+  },
+  "pc_mac_t3": {
+    "file": "romeo-vi/art/tiers/pc_mac_t3.png"
+  },
+  "pc_ibm_t3": {
+    "file": "romeo-vi/art/tiers/pc_ibm_t3.png"
+  },
+  "bot_idle_t4": {
+    "file": "romeo-vi/art/tiers/bot_idle_t4_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "bot_run_t4": {
+    "file": "romeo-vi/art/tiers/bot_run_t4_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "pc_ti99_t4": {
+    "file": "romeo-vi/art/tiers/pc_ti99_t4.png"
+  },
+  "pc_pet_t4": {
+    "file": "romeo-vi/art/tiers/pc_pet_t4.png"
+  },
+  "pc_mac_t4": {
+    "file": "romeo-vi/art/tiers/pc_mac_t4.png"
+  },
+  "pc_ibm_t4": {
+    "file": "romeo-vi/art/tiers/pc_ibm_t4.png"
+  },
+  "bot_idle_t5": {
+    "file": "romeo-vi/art/tiers/bot_idle_t5_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "bot_run_t5": {
+    "file": "romeo-vi/art/tiers/bot_run_t5_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "pc_ti99_t5": {
+    "file": "romeo-vi/art/tiers/pc_ti99_t5.png"
+  },
+  "pc_pet_t5": {
+    "file": "romeo-vi/art/tiers/pc_pet_t5.png"
+  },
+  "pc_mac_t5": {
+    "file": "romeo-vi/art/tiers/pc_mac_t5.png"
+  },
+  "pc_ibm_t5": {
+    "file": "romeo-vi/art/tiers/pc_ibm_t5.png"
+  },
+  "bot_idle_t6": {
+    "file": "romeo-vi/art/tiers/bot_idle_t6_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "bot_run_t6": {
+    "file": "romeo-vi/art/tiers/bot_run_t6_48.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  },
+  "pc_ti99_t6": {
+    "file": "romeo-vi/art/tiers/pc_ti99_t6.png"
+  },
+  "pc_pet_t6": {
+    "file": "romeo-vi/art/tiers/pc_pet_t6.png"
+  },
+  "pc_mac_t6": {
+    "file": "romeo-vi/art/tiers/pc_mac_t6.png"
+  },
+  "pc_ibm_t6": {
+    "file": "romeo-vi/art/tiers/pc_ibm_t6.png"
+  },
+  "bot_manager_idle": {
+    "file": "romeo-vi/art/tiers/bot_manager_idle.png",
+    "cell": 48,
+    "frames": 8,
+    "scale": 1,
+    "pivot": 40
+  }
+}

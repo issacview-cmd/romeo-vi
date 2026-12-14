@@ -1,0 +1,533 @@
+{
+ "range": "Tuning!A1:D88",
+ "values": [
+  [
+   "ID",
+   "Value",
+   "What it controls",
+   "Source"
+  ],
+  [
+   "vibe_cooldown_seconds",
+   "4",
+   "Seconds before Vibe code can be pressed again",
+   "Owner"
+  ],
+  [
+   "prompt_type_letters_per_second",
+   "40",
+   "How fast the game types Romeo's prompt into the box",
+   "Claude"
+  ],
+  [
+   "reply_letters_per_second",
+   "30",
+   "How fast the AI's reply types out",
+   "Owner"
+  ],
+  [
+   "tokens_per_prompt_min",
+   "10",
+   "Fewest tokens one prompt burns at the start (upgrades and ideas multiply it)",
+   "Claude"
+  ],
+  [
+   "tokens_per_prompt_max",
+   "30",
+   "Most tokens one prompt burns at the start (upgrades and ideas multiply it)",
+   "Claude"
+  ],
+  [
+   "walk_tiles_per_second",
+   "4",
+   "How fast Romeo walks between rooms",
+   "Claude"
+  ],
+  [
+   "template_reply_openers",
+   "Great idea!|You're absolutely right.|Love it.|On it.|Perfect.",
+   "Sometimes said before a template reply. Separate with |",
+   "Claude"
+  ],
+  [
+   "hours_per_prompt",
+   "1",
+   "In-game hours that pass each prompt. 24 prompts = 1 day",
+   "Owner"
+  ],
+  [
+   "start_hour",
+   "8",
+   "Clock time on Day 1 when the game starts (8 = 8 AM)",
+   "Claude"
+  ],
+  [
+   "interest_every_prompts",
+   "0",
+   "UNUSED since 2026-12-14: card interest is now charged once per job payday (Friday). Claude's call, owner said decide",
+   "Owner"
+  ],
+  [
+   "pay_every_days",
+   "7",
+   "Job pays weekly on payday_weekday (Friday). Side hustles each pay on their own weekday (Money engines tab, Payday column). Claude's call 2026-12-14",
+   "Owner"
+  ],
+  [
+   "big_number",
+   "tokens",
+   "The headline number. Everything Romeo does burns tokens and it only goes up",
+   "Owner"
+  ],
+  [
+   "focus_start",
+   "100",
+   "Focus at the start (Focus tab)",
+   "Owner"
+  ],
+  [
+   "focus_per_prompt",
+   "7",
+   "Focus each Vibe code click costs (Focus tab)",
+   "Claude"
+  ],
+  [
+   "focus_overflow_drain_per_second",
+   "2",
+   "How fast extra Focus above 100 drains, plus 1% of the extra each second",
+   "Claude"
+  ],
+  [
+   "joint_seconds",
+   "180",
+   "How long the joint burns (3 min). The baseball mini game runs the whole time",
+   "Claude"
+  ],
+  [
+   "joint_fills_to",
+   "100",
+   "Focus after a joint (Focus tab)",
+   "Owner"
+  ],
+  [
+   "payday_weekday",
+   "5",
+   "Day of the week pay arrives. Day 1 is Monday, so 5 = Friday",
+   "Owner"
+  ],
+  [
+   "payday_hour",
+   "9",
+   "Hour pay arrives (9 = 9 AM)",
+   "Claude"
+  ],
+  [
+   "pay_first",
+   "250",
+   "First paycheck (Money tab)",
+   "Owner"
+  ],
+  [
+   "pay_raise",
+   "50",
+   "Paycheck grows this much each time (Money tab)",
+   "Claude"
+  ],
+  [
+   "card_start_limit",
+   "500",
+   "Credit card limit at the start",
+   "Owner"
+  ],
+  [
+   "card_interest_rate",
+   "0.1",
+   "Interest on the card balance, charged once each job payday (Friday)",
+   "Claude"
+  ],
+  [
+   "card_offer_at",
+   "0.8",
+   "When card balance passes this share of the limit, a pre-approved offer arrives",
+   "Claude"
+  ],
+  [
+   "card_offer_multiplier",
+   "2",
+   "Each accepted offer multiplies the limit by this",
+   "Owner"
+  ],
+  [
+   "floating_text_seconds",
+   "3",
+   "Least time between floating texts over Romeo (Balance rules)",
+   "Claude"
+  ],
+  [
+   "thinking_step_seconds",
+   "0.6",
+   "How long each thinking step takes to tick off before the reply types",
+   "Claude"
+  ],
+  [
+   "template_opener_chance",
+   "0.4",
+   "Chance a template reply starts with an opener like 'Great idea!'",
+   "Claude"
+  ],
+  [
+   "ism_chance",
+   "0.3",
+   "Chance a late game prompt gets a Romeo-ism before or after it",
+   "Claude"
+  ],
+  [
+   "recent_window_prompts",
+   "20",
+   "Words used in this many recent prompts get rarer",
+   "Claude"
+  ],
+  [
+   "recent_weight",
+   "0.1",
+   "Weight multiplier for recently used words",
+   "Claude"
+  ],
+  [
+   "max_prompt_chars",
+   "60",
+   "Prompts longer than this are allowed but rarer",
+   "Owner"
+  ],
+  [
+   "long_prompt_weight",
+   "0.25",
+   "Weight multiplier for a Romeo-ism that makes the prompt long",
+   "Owner"
+  ],
+  [
+   "desk_price",
+   "50",
+   "First desk costs this",
+   "Claude"
+  ],
+  [
+   "desk_price_growth",
+   "1.5",
+   "Each next desk costs this much more",
+   "Claude"
+  ],
+  [
+   "pc_buy_growth",
+   "1.5",
+   "Each next computer costs this much more",
+   "Claude"
+  ],
+  [
+   "bot_buy_growth",
+   "1.5",
+   "Each next bot costs this much more",
+   "Claude"
+  ],
+  [
+   "bot_charge_seconds",
+   "30",
+   "How long an EMPTY tier-1 bot sits on a cool charger (before the rules below)",
+   "Owner"
+  ],
+  [
+   "server_room_price",
+   "5000",
+   "Price of the server room",
+   "Claude"
+  ],
+  [
+   "top_tier_price_growth",
+   "1.15",
+   "Top tier (unlimited) buys: each costs this much more (Math rule 7b)",
+   "Owner"
+  ],
+  [
+   "nap_seconds",
+   "10",
+   "How long a nap in bed takes. Free, no prompting while he sleeps",
+   "Claude"
+  ],
+  [
+   "nap_fills_to",
+   "100",
+   "Focus after a nap",
+   "Claude"
+  ],
+  [
+   "hit_focus",
+   "5",
+   "Baseball mini game: Focus per hit, times the streak multiplier",
+   "Claude"
+  ],
+  [
+   "hit_streak_step",
+   "0.1",
+   "Each hit in a row adds this to the multiplier (x1.1, x1.2, x1.3...). No cap",
+   "Owner"
+  ],
+  [
+   "zone_start",
+   "0.3",
+   "Sweet spot size at the start, as a share of the meter",
+   "Claude"
+  ],
+  [
+   "zone_shrink",
+   "0.8",
+   "Sweet spot gets this much smaller each hit, for the first zone_shrink_hits hits",
+   "Claude"
+  ],
+  [
+   "zone_shrink_hits",
+   "5",
+   "After this many hits in a row the sweet spot stops shrinking and starts jumping around",
+   "Owner"
+  ],
+  [
+   "meter_seconds",
+   "1.6",
+   "Seconds for the marker to cross the meter once",
+   "Claude"
+  ],
+  [
+   "meter_speedup_after",
+   "20",
+   "After this many hits in a row the marker gets faster each hit (x0.95 time per crossing)",
+   "Owner"
+  ],
+  [
+   "strikes_out",
+   "3",
+   "Misses in the baseball mini game before Romeo's out and the joint ends",
+   "Owner"
+  ],
+  [
+   "auto_prompt_seconds",
+   "10",
+   "Prompt +: seconds per tick. Each tick the main PC sends the picked number of prompts",
+   "Claude"
+  ],
+  [
+   "offline_max_hours",
+   "8",
+   "Prompt + keeps going while the game is closed, up to this many real hours",
+   "Claude"
+  ],
+  [
+   "approvals_max",
+   "10",
+   "AUTO prompts waiting for Romeo's approval before AUTO pauses (until Auto-approve)",
+   "Owner"
+  ],
+  [
+   "baked_face_minutes",
+   "5",
+   "Romeo's portrait keeps the baked face this many minutes after a joint",
+   "Owner"
+  ],
+  [
+   "bot_charge_tier_step",
+   "0.25",
+   "Each bot tier above 1 adds this much charge time (bigger battery)",
+   "Owner"
+  ],
+  [
+   "bot_charge_wobble",
+   "0.2",
+   "Random +- share of charge time, so bots fall out of sync",
+   "Owner"
+  ],
+  [
+   "charger_heat_per_charge",
+   "0.34",
+   "Heat a charger gains each charge (1 = fully hot)",
+   "Owner"
+  ],
+  [
+   "charger_cool_seconds",
+   "60",
+   "Seconds for a fully hot charger to cool down",
+   "Owner"
+  ],
+  [
+   "charger_heat_slowdown",
+   "1",
+   "A fully hot charger takes this much extra time (1 = twice as long)",
+   "Owner"
+  ],
+  [
+   "smart_bot_topup_at",
+   "0.25",
+   "Tier 4+ bots top up when the battery is this low and their computer is cooling",
+   "Owner"
+  ],
+  [
+   "fast_charger_price",
+   "500",
+   "Shop: first Fast charger price",
+   "Owner"
+  ],
+  [
+   "fast_charger_growth",
+   "1.6",
+   "Shop: each Fast charger costs this much more",
+   "Owner"
+  ],
+  [
+   "fast_charger_effect",
+   "0.8",
+   "Shop: each Fast charger multiplies charge time by this",
+   "Owner"
+  ],
+  [
+   "homie_text_min_seconds",
+   "120",
+   "Real seconds between homie texts, at least",
+   "Claude"
+  ],
+  [
+   "homie_text_max_seconds",
+   "300",
+   "Real seconds between homie texts, at most",
+   "Claude"
+  ],
+  [
+   "bot_manager_wander",
+   "0.2",
+   "Bot manager: wander chance is multiplied by this in every room",
+   "Claude"
+  ],
+  [
+   "bot_manager_topup_at",
+   "0.3",
+   "Bot manager: any bot tops up when its battery is this low and its computer is cooling",
+   "Claude"
+  ],
+  [
+   "brrr_chip_seconds",
+   "0.25",
+   "NUMBER BRRR (pillar: every change is overstated). Time per chip. 96 = 8 x 12 -> '+8' pops 12 times",
+   "Owner"
+  ],
+  [
+   "brrr_max_chips",
+   "60",
+   "Most chips in one burst. Bigger numbers use a bigger chip (1,000,000 = 20,000 x 50)",
+   "Claude"
+  ],
+  [
+   "brrr_max_seconds",
+   "20",
+   "Longest one burst may take, and the most the shown number may lag behind",
+   "Owner"
+  ],
+  [
+   "brrr_loss_slowdown",
+   "0.75",
+   "Losses take this share of a gain's time per chip. Under 1 = losses are SHORTER, so it stays fun (owner)",
+   "Owner"
+  ],
+  [
+   "brrr_gather_ms",
+   "150",
+   "Changes within this many ms are added up into one burst (keeps trickles readable)",
+   "Claude"
+  ],
+  [
+   "brrr_max_queue",
+   "3",
+   "More bursts waiting than this and they merge into one",
+   "Claude"
+  ],
+  [
+   "brrr_max_live_chips",
+   "14",
+   "Most chips on screen per number at once (extra ones still count, they just aren't drawn)",
+   "Claude"
+  ],
+  [
+   "brrr_nest_above",
+   "1000000",
+   "Chips of chips: a chip this big bursts into its own factor pair, fireworks style (+1B sprays +20M chips)",
+   "Owner"
+  ],
+  [
+   "brrr_nest_max",
+   "12",
+   "Most sub-chips one big chip sprays",
+   "Claude"
+  ],
+  [
+   "brrr_nest_live",
+   "40",
+   "Most sub-chips on screen at once, across all numbers",
+   "Claude"
+  ],
+  [
+   "brrr_calm_below",
+   "3",
+   "Bursts under 10^this (1,000) stay calm. Above it they get crazier with size",
+   "Claude"
+  ],
+  [
+   "brrr_crazy_at",
+   "12",
+   "At 10^this (1T) and up a burst is fully over the top: most chips, biggest, shake, flashes, rainbow",
+   "Claude"
+  ],
+  [
+   "brrr_max_scale",
+   "2.2",
+   "Chip size at full crazy (1 = normal)",
+   "Claude"
+  ],
+  [
+   "brrr_shake_px",
+   "8",
+   "Screen shake in pixels at full crazy",
+   "Claude"
+  ],
+  [
+   "brrr_crit_chance",
+   "0.02",
+   "Chance a gain chip is a gold CRIT (rare)",
+   "Owner"
+  ],
+  [
+   "brrr_crit_pays",
+   "0",
+   "0 = crits are just for show. 1 = a crit pays x10 for real (owner to decide)",
+   "Owner"
+  ],
+  [
+   "brrr_tokens_bank_seconds",
+   "60",
+   "Token counter: gains pile up quietly this many seconds, then go off as ONE big burst (computers still spray right away)",
+   "Owner"
+  ],
+  [
+   "token_font_min",
+   "22",
+   "Token counter font size (px) at the start of each unit (1.00 thousand)",
+   "Owner"
+  ],
+  [
+   "token_font_max",
+   "44",
+   "Token counter font size (px) at the end of each unit (999.99 thousand). Snaps back at the next word",
+   "Owner"
+  ],
+  [
+   "token_font_curve",
+   "1",
+   "Growth curve through each unit (it's already on a log scale). Over 1 = slow start, fast finish",
+   "Claude"
+  ]
+ ]
+}
