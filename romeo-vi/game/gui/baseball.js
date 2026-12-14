@@ -92,7 +92,7 @@ export function createBaseball({ state, tuning, focus }) {
       game.best = Math.max(game.best, game.streak);
       game.pot += tuning.hit_focus;
       state.bestStreak = Math.max(state.bestStreak || 0, game.streak);
-      flash(`+${tuning.hit_focus} pot`, 'hit');
+      flash(`+${tuning.hit_focus} FOCUS`, 'hit'); // owner: say what you get, not "pot"
       globalThis.sfx?.play('bat_hit');
       // Shrink first, then keep the size and move the spot around.
       if (game.streak <= tuning.zone_shrink_hits) z.size *= tuning.zone_shrink;
@@ -124,7 +124,7 @@ export function createBaseball({ state, tuning, focus }) {
   function show() {
     zoneEl.style.left = `${game.zone.from * 100}%`;
     zoneEl.style.width = `${game.zone.size * 100}%`;
-    streakEl.textContent = `POT ${game.pot} × ${mult().toFixed(1)}`;
+    streakEl.textContent = `+${Math.round(game.pot * mult())} FOCUS · STREAK ×${mult().toFixed(1)}`;
     panel.querySelectorAll('.bb-strikes i').forEach((s, n) => s.classList.toggle('on', n < game.strikes));
     totalEl.textContent = `+${Math.round(game.total)} Focus this joint`;
   }

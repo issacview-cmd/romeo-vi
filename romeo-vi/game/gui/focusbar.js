@@ -2,12 +2,14 @@
 // fill across the green, as a percent of the next 100, plus one green dot for
 // every full extra 100. Also shows the joint button and debuff tags.
 
-export function createFocusBar({ state, focus, brrr }) {
+export function createFocusBar({ state, focus, brrr, tuning }) {
   const green = document.getElementById('focus-green');
   const gold = document.getElementById('focus-gold');
   const dots = document.getElementById('focus-dots');
   const value = document.getElementById('focus-value');
-  brrr.track({ id: 'focus', kind: 'focus', fromRomeo: true, get: () => state.focus, el: value, chipFmt: n => String(Math.round(n * 10) / 10) });
+  // Owner: Focus fills up SLOWLY in blue chips; drops show nothing unless a debuff is on
+  // (set state.focusDebuffUntil = Date.now() + ms from whatever causes one).
+  brrr.track({ id: 'focus', kind: 'focus', fromRomeo: true, slow: tuning.focus_brrr_slow, quietLoss: () => !((state.focusDebuffUntil || 0) > Date.now()), get: () => state.focus, el: value, chipFmt: n => String(Math.round(n * 10) / 10) });
   const smokeBtn = document.getElementById('smoke');
   const tags = document.getElementById('debuffs');
   smokeBtn.onclick = () => focus.smoke();

@@ -58,7 +58,7 @@ export function createBrrr({ tuning, state }) {
 
   // ---------- GAME COLORWAYS (owner: brrr colors = our game's colors) ----------
   // Each kind of number has its color; big bursts cycle the sunset gradient.
-  const KIND = { money: '#ffff55', tokens: '#3ce6ff', prompts: '#ff46a0', focus: '#4fd463' };
+  const KIND = { money: '#ffff55', tokens: '#3ce6ff', prompts: '#ff46a0', focus: '#4b8dff' } /* Focus gains are BLUE (owner) */;
   const SUNSET = ['#ffff55', '#ff963c', '#c83c6e', '#962878', '#ff46a0', '#3ce6ff'];
   const LOSS = ['#ff4d4d', '#c81e28'];
   function colorOf(kind, bad, heat, k) {
@@ -88,7 +88,7 @@ export function createBrrr({ tuning, state }) {
     const chips = Array(p.times).fill(s * p.chip);
     if (p.rest > 1e-9) chips.push(s * p.rest);
     // Losses are SHORTER than gains (owner: it has to stay fun).
-    const secs = Math.min(T('max_seconds'), chips.length * T('chip_seconds') * (loss ? T('loss_slowdown') : 1));
+    const secs = Math.min(T('max_seconds'), chips.length * T('chip_seconds') * (loss ? T('loss_slowdown') : tr.slow || 1)); // slow: Focus fills up slowly (owner)
     return { amount, chips, i: 0, per: secs * 1000 / chips.length, next: 0, eq: p, heat: intensity(amount), loss };
   }
 
@@ -101,6 +101,9 @@ export function createBrrr({ tuning, state }) {
       // bankSeconds (token counter, owner): gains pile up quietly this long, then go off as ONE burst.
       const wait = tr.bankSeconds ? tr.bankSeconds() * 1000 : T('gather_ms');
       tr.onBank?.(tr.gather > 0 && tr.bankSeconds ? tr.gather : 0, Math.min(1, (now - tr.gatherSince) / wait));
+      // quietLoss (Focus, owner): normal drops show nothing; the number just goes down.
+      // Only a debuff (tr.quietLoss() false) makes a drop brrr.
+      if (tr.gather < 0 && tr.quietLoss?.()) { tr.shown += tr.gather; tr.gather = 0; }
       if (tr.gather && (now - tr.gatherSince >= wait) && Math.abs(tr.gather) >= tr.min) {
         tr.queue.push(makeBurst(tr, tr.gather));
         tr.gather = 0;

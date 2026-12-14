@@ -562,3 +562,6 @@ button.gold { background: var(--gold); color: #1b1d2b; border: 0; font-weight: b
 .claim button { margin: 0 0 0 8px; }
 /* Owner: "Open the Mind tree" was hard to read (dark text + dark outline on orange). White text, bigger. */
 #ask button:first-child { color: #fff; -webkit-text-stroke: 2px #160a28; font-size: 16px; letter-spacing: .5px; }
+/* AUTO cooldown bar (owner: visible, not just "10s"): fills along the bottom of the button */
+#auto-btn { position: relative; }
+#auto-btn::after { content: ''; position: absolute; left: -8px; bottom: -9px; height: 5px; width: calc((100% + 16px) * var(--pn, 0)); background: #4fd463; box-shadow: 0 0 6px #4fd463; border-radius: 2px; transition: width .1s linear; }

@@ -141,7 +141,7 @@ const texts = createTexts({
   onMail: () => { if (pc.isOpen) { desktop.drawIcons(); if (desktop.emailOpen) desktop.renderEmail(); } },
   busy: () => !document.getElementById('title').hidden || !document.getElementById('ask').hidden || !document.getElementById('welcome').hidden || !document.getElementById('baked').hidden,
 });
-const focusBar = createFocusBar({ state, focus, brrr });
+const focusBar = createFocusBar({ state, focus, brrr, tuning });
 // Claim boxes: paydays and side hustles wait for a click (Auto-claim in the Shop skips it).
 const claims = createClaims({ state, economy, brrr });
 
@@ -485,11 +485,14 @@ addEventListener('beforeunload', () => saveState(state));
     b.hidden = !auto.owned();
     const why = auto.on() && auto.blocked();
     b.textContent = state.approvals && !auto.autoApprove() ? (why === 'approvals' ? `APPROVE ${state.approvals} (AUTO waiting)` : `${auto.on() ? 'AUTO ON · ' : ''}APPROVE ${state.approvals}`)
-      : !auto.on() ? 'AUTO OFF' : why === 'focus' ? 'AUTO: no Focus' : `AUTO ON ${auto.seconds().toFixed(1)}s`;
+      : !auto.on() ? 'AUTO OFF' : why === 'focus' ? 'AUTO: no Focus' : 'AUTO ON';
+    // Visible cooldown (owner): a bar along the button fills up to the next auto prompt.
+    const step = auto.seconds() * 1000, left = state.autoNext ? state.autoNext - Date.now() : step;
+    b.style.setProperty('--pn', auto.on() && !why ? Math.max(0, Math.min(1, 1 - left / step)) : 0);
     b.classList.toggle('gold', auto.on() && !why);
     // Coming back to the PC with approvals waiting: start clicking through them.
     if (pc.isOpen && pc.app === 'chat' && state.approvals >= tuning.approvals_max && !auto.autoApprove() && !approving) approveNext();
-  }, 250);
+  }, 100);
 }
 
 // ---------- BRRR AT THE SOURCE: chips burst out of the computer and fly to the counters ----------

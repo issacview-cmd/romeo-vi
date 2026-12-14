@@ -1,5 +1,5 @@
 {
- "range": "Tuning!A1:D89",
+ "range": "Tuning!A1:D90",
  "values": [
   [
    "ID",
@@ -533,6 +533,12 @@
    "delegate_bonus_per_bot",
    "0.1",
    "Delegate Code (Shop): each bot out working (not charging) adds this to Romeo's own prompt (tokens and prompts). 10 bots = x2",
+   "Owner"
+  ],
+  [
+   "focus_brrr_slow",
+   "3",
+   "Focus gains brrr this many times slower than other numbers, so the bar fills up slowly (owner). Focus drops show no chips unless a debuff is on",
    "Owner"
   ]
  ]
