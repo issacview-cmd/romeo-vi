@@ -53,6 +53,28 @@ export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = 
     if (amount > 0) notify(`-$${fmt(amount)} paid on the card`, 'neutral');
   }
 
+  // PAID EVERY HOUR (owner: "money go brr every time a prompt goes off"). Every game
+  // hour (one prompt) pays the job's weekly pay / 168 plus each side hustle's weekly
+  // income / 168, straight into cash, so the money counter brrrs on every prompt.
+  // Payday (Friday) still happens: it's the raise, the free joint and card interest.
+  const weekPay = () => Math.round((tuning.pay_first + tuning.pay_raise * state.paydaysPaid) * (ideas?.mult('weekly_pay') ?? 1));
+  function rates() {
+    let hustle = 0;
+    for (const e of engines) if (state.engines[e.id]) hustle += e.income / 168;
+    return { job: weekPay() / 168, hustle };
+  }
+  function payHourly() {
+    const now = totalHours(state, tuning);
+    state.payAt ??= now; // old saves: no back pay
+    const hours = now - state.payAt;
+    if (hours <= 0) return;
+    state.payAt = now;
+    const r = rates();
+    const pay = (r.job + r.hustle) * hours;
+    state.money += pay;
+    state.moneyEarned = (state.moneyEarned || 0) + pay;
+  }
+
   // CLAIMS (owner: money you get waits in a box until you click CLAIM, so nothing
   // pops off without you knowing). The Shop's Auto-claim (shop_auto_claim) takes it in by itself.
   const hooks = {};
@@ -78,28 +100,13 @@ export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = 
     // Paydays
     const due = paydaysDue(state, tuning);
     if (due > state.paydaysPaid) {
-      let total = 0;
-      for (let i = state.paydaysPaid; i < due; i++) total += Math.round((tuning.pay_first + tuning.pay_raise * i) * (ideas?.mult('weekly_pay') ?? 1));
       if (ideas?.has('weed', 'free_payday')) { state.weed += due - state.paydaysPaid; notify('Free joint from the grow', 'good'); }
-      const count = due - state.paydaysPaid;
       state.paydaysPaid = due;
-      income(total, count === 1 ? 'Payday' : `Payday ×${count}`, 'Your job');
+      globalThis.sfx?.play('payday', { volume: 0.7 });
+      notify(`PAYDAY: raise! Now $${fmt(weekPay())} a week`, 'good');
     }
 
-    // Side hustles: each pays on its own weekday at payday_hour.
-    const now = totalHours(state, tuning);
-    let hustle = 0;
-    const paidBy = [];
-    for (const e of engines) {
-      const own = state.engines[e.id];
-      if (!own) continue;
-      const first = (e.weekday - 1) * 24 + tuning.payday_hour;
-      const due = timesPassed(now, first) - timesPassed(own.at, first);
-      if (due > own.paid) { hustle += (due - own.paid) * e.income; paidBy.push(e.name); own.paid = due; }
-    }
-    if (hustle > 0) {
-      income(hustle, 'Side hustle', paidBy.join(', '));
-    }
+    payHourly();
 
     // Interest: once per job payday. (Old saves counted every 20 prompts; reset that.)
     if (state.interestCharged > state.paydaysPaid) state.interestCharged = state.paydaysPaid;
@@ -128,7 +135,7 @@ export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = 
     }
   }
 
-  return { hooks, claim, autoClaim, canAfford, spend, payCard, update, cardRoom, netWorth, engines, engineOwned, engineOpen, engineQualifies, buyEngine };
+  return { rates, hooks, claim, autoClaim, canAfford, spend, payCard, update, cardRoom, netWorth, engines, engineOwned, engineOpen, engineQualifies, buyEngine };
 }
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];

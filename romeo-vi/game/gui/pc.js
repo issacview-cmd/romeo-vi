@@ -80,14 +80,14 @@ export function createPC({ state, tuning, prompting, focus, onSend, onTab }) {
 
   // Apps open in one window over the desktop (gui/desktop.js has the icons).
   // 'desktop' = no app open, just the wallpaper, icons and terminal.
-  const NAMES = { chat: 'Vibe Code', shop: 'Shop', kpis: 'KPIs', settings: 'Settings', abandoned: 'Abandoned projects', calendar: 'Calendar', email: 'Email' };
+  const NAMES = { chat: 'Vibe Code', shop: 'Shop', kpis: 'KPIs', settings: 'Settings', abandoned: 'Abandoned projects', calendar: 'Calendar', email: 'Email', casino: 'Online Casino' };
   function openApp(name, title) {
     if (!pc.open) show();
     $('appwin').hidden = name === 'desktop';
     for (const p of document.querySelectorAll('.app-pane')) p.hidden = p.id !== 'app-' + name;
     pc.app = name;
     pc.appName = name === 'chat' && globalThis.romeoDelegate?.delegating() ? 'Delegate Code' : title || NAMES[name] || name;
-    const ICON = { chat: 'vibe', shop: 'shop', kpis: 'kpis', settings: 'settings', abandoned: 'abandoned', calendar: 'calendar', email: 'email' };
+    const ICON = { chat: 'vibe', shop: 'shop', kpis: 'kpis', settings: 'settings', abandoned: 'abandoned', calendar: 'calendar', email: 'email', casino: 'casino' };
     const t = $('appwin-title');
     t.replaceChildren();
     if (ICON[name]) t.append(Object.assign(new Image(), { src: `../art/desktop/icon_${ICON[name]}.png`, className: 'win-icon', onerror() { this.remove(); } })); // no art yet: no icon

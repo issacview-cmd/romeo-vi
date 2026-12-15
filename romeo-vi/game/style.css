@@ -612,3 +612,48 @@ body.touch #hud #day { font-size: 16px; }
 body.touch #stage { padding: 2px 56px 2px 40px; }
 body.touch.win-open #touchpad, body.touch.win-open #stats-tab { display: none; }
 body.touch #rightcol { transform: scale(.78); transform-origin: right center; }
+
+/* ---------- ONLINE CASINO (owner): blackjack on Romeo's PC ---------- */
+#app-casino { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; overflow-y: auto; background: radial-gradient(ellipse at 50% 40%, #1f5a34, #0e2a1a 75%); }
+#app-casino[hidden] { display: none; }
+.cz-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.cz-logo { font: 20px Impact, sans-serif; letter-spacing: 1px; color: #ffff55; -webkit-text-stroke: 2px #160a28; paint-order: stroke fill; text-shadow: 0 0 10px #ff46a0; }
+.cz-stats { font-size: 11px; color: #b8d8b8; }
+.cz-table { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.cz-label { font: 13px Impact, sans-serif; letter-spacing: 1px; color: #e8e8f0; margin-bottom: 4px; }
+.cz-hand { display: flex; gap: 6px; flex-wrap: wrap; }
+.cz-card { width: 46px; height: 66px; border-radius: 6px; background: #f4efe2; border: 2px solid #160a28; box-shadow: 0 3px 0 #160a28; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Impact, sans-serif; animation: cz-deal .25s ease-out; }
+.cz-card b { font-size: 20px; line-height: 1; }
+.cz-card i { font-style: normal; font-size: 22px; line-height: 1; }
+.cz-card.red { color: #c81e28; } .cz-card.black { color: #160a28; }
+.cz-card.back { background: repeating-linear-gradient(45deg, #501e6e 0 6px, #962878 6px 12px); }
+@keyframes cz-deal { from { transform: translateY(-20px) rotate(-8deg); opacity: 0; } }
+.cz-empty { color: #b8d8b8; }
+.cz-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cz-bet { font: 15px Impact, sans-serif; color: #ffff55; margin-right: 6px; }
+.cz-result { display: flex; gap: 12px; align-items: center; background: #160a28dd; border: 3px solid #4fd463; border-radius: 10px; padding: 8px 12px; animation: claim-in .35s cubic-bezier(.2, 2, .4, 1); }
+.cz-result.lose { border-color: #c81e28; } .cz-result.push { border-color: #9aa0c0; }
+.cz-result img { width: 64px; height: 64px; image-rendering: pixelated; border: 2px solid #160a28; border-radius: 6px; }
+.cz-result b { display: block; font: 26px Impact, sans-serif; color: #ffff55; -webkit-text-stroke: 2px #160a28; paint-order: stroke fill; }
+.cz-result.lose b { color: #ff4d4d; }
+.cz-net { font: 18px Impact, sans-serif; color: #4fd463; }
+.cz-result.lose .cz-net { color: #ff4d4d; }
+.cz-result small { display: block; color: #9aa0c0; margin-top: 2px; }
+
+/* Pay building up hourly (owner) and GAME % COMPLETE (owner) */
+#paybuild { font-size: 11px; color: #4fd463; letter-spacing: .5px; font-variant-numeric: tabular-nums; }
+#completion { display: block; font-size: 11px; color: #ff963c; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+#hud #completion b, #completion b { color: #ffff55; display: inline !important; font-size: inherit !important; font-family: inherit; }
+#completion { white-space: nowrap; }
+body.touch #paybuild, body.touch #completion { font-size: 9px; }
+
+/* SUPER FOCUS (owner): finished a whole joint. The Focus bar glows in our sunset colors. */
+#hud .focus.super .bar { box-shadow: 0 0 6px #ff46a0, 0 0 14px #ff963c, 0 0 22px #3ce6ff; animation: sf-pulse 1.2s ease-in-out infinite; }
+#hud .focus.super #focus-green, #hud .focus.super #focus-gold {
+  background: linear-gradient(90deg, #ffff55, #ff963c, #c83c6e, #962878, #ff46a0, #3ce6ff, #ffff55);
+  background-size: 300% 100%; animation: sf-flow 1.5s linear infinite;
+}
+#hud .focus.super #focus-value { color: #ffff55; text-shadow: 0 0 6px #ff46a0, 0 0 12px #3ce6ff; }
+@keyframes sf-flow { to { background-position: 300% 0; } }
+@keyframes sf-pulse { 50% { box-shadow: 0 0 10px #ff46a0, 0 0 22px #ff963c, 0 0 34px #3ce6ff; } }
+#debuffs .tag.super { background: linear-gradient(90deg, #ff46a0, #ff963c); color: #fff; border-color: #ffff55; box-shadow: 0 0 8px #ff46a0; }

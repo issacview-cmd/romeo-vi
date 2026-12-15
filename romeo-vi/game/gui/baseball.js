@@ -32,6 +32,8 @@ export function createBaseball({ state, tuning, focus }) {
     const g = game;
     game = null;
     panel.hidden = true;
+    // Smoked all the way down (no strike-out) = SUPER FOCUS (owner).
+    if (!g.out) { g.super = true; focus.giveSuperFocus(); }
     results(g);
   }
 
@@ -52,6 +54,7 @@ export function createBaseball({ state, tuning, focus }) {
     card.querySelector('.baked-stats').textContent = g.hits
       ? `${g.hits} hits · best streak ${g.best} · top multiplier x${(1 + tuning.hit_streak_step * g.best).toFixed(1)}`
       : 'No hits. Still baked.';
+    if (g.super) card.querySelector('.baked-stats').textContent += ` · SUPER FOCUS ${tuning.super_focus_seconds ?? 60}s`;
     card.querySelector('.baked-title').textContent = g.out ? 'STRUCK OUT' : 'BAKED';
     card.querySelector('.baked-line').textContent = LINES[Math.floor(Math.random() * LINES.length)];
     // The portrait comes from the art session; until the file exists the card shows without it.
@@ -111,6 +114,8 @@ export function createBaseball({ state, tuning, focus }) {
       flash(out ? "STRIKE 3. YOU'RE OUT" : `STRIKE ${game.strikes}` + (gain ? `  +${Math.round(gain)} Focus` : ''), 'miss');
       if (out) { game.out = true; state.smokingUntil = Date.now(); } // joint's done
     }
+    // Every puff burns the joint (owner): joint_puff_burn of it per swing, hit or miss.
+    if (!game.out) state.smokingUntil -= tuning.joint_seconds * 1000 * (tuning.joint_puff_burn ?? 0.1);
     show();
   }
 

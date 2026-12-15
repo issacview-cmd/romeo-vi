@@ -8,11 +8,20 @@
 
 export function createFocus({ state, tuning, notify, drainMultiplier, onFried, ideaMult = () => 1 }) {
   const smoking = () => Date.now() < state.smokingUntil;
+  // SUPER FOCUS (owner): finish a whole joint (no strike-out) and for super_focus_seconds
+  // prompts cost no Focus and Focus doesn't drain. The Focus bar glows in our colors.
+  const superFocus = () => Date.now() < (state.superFocusUntil || 0);
+  function giveSuperFocus() {
+    state.superFocusUntil = Date.now() + (tuning.super_focus_seconds ?? 60) * 1000;
+    globalThis.sfx?.synth?.('fanfare', 0.6);
+    notify(`SUPER FOCUS! Prompts are free for ${tuning.super_focus_seconds ?? 60}s`, 'good');
+  }
 
   // Speed bonus from Focus. Only extra Focus speeds him up; low Focus doesn't slow him.
   const bonus = () => Math.max(1, state.focus / 100);
 
   function spendPrompt() {
+    if (superFocus()) return; // SUPER FOCUS: free prompts
     const cost = tuning.focus_per_prompt * drainMultiplier() * ideaMult('focus_cost');
     state.focus = Math.max(0, state.focus - cost);
     notify(`-${Math.round(cost)} Focus`, 'bad', true);
@@ -55,7 +64,7 @@ export function createFocus({ state, tuning, notify, drainMultiplier, onFried, i
       notify(`+${Math.round(state.focus - before)} Focus (${nap ? 'nap' : 'joint'})`, 'good');
     }
     const extra = state.focus - 100;
-    if (extra > 0 && !(smoking() && state.restKind === 'joint')) { // no drain mid-joint: let it balloon
+    if (extra > 0 && !superFocus() && !(smoking() && state.restKind === 'joint')) { // no drain mid-joint: let it balloon
       const drain = (tuning.focus_overflow_drain_per_second + extra * 0.01) * drainMultiplier() * ideaMult('focus_drain') * dt;
       state.focus = Math.max(100, state.focus - drain);
     }
@@ -65,5 +74,5 @@ export function createFocus({ state, tuning, notify, drainMultiplier, onFried, i
   const napping = () => smoking() && state.restKind === 'nap';
   const canPrompt = () => state.focus > 0 && !napping();
 
-  return { bonus, spendPrompt, add, smoke, nap, restLabel, smoking, napping, canPrompt, update };
+  return { superFocus, giveSuperFocus, bonus, spendPrompt, add, smoke, nap, restLabel, smoking, napping, canPrompt, update };
 }

@@ -1,5 +1,5 @@
 {
- "range": "Tuning!A1:D90",
+ "range": "Tuning!A1:D97",
  "values": [
   [
    "ID",
@@ -540,6 +540,48 @@
    "3",
    "Focus gains brrr this many times slower than other numbers, so the bar fills up slowly (owner). Focus drops show no chips unless a debuff is on",
    "Owner"
+  ],
+  [
+   "casino_bets",
+   "10|50|100|500|2500",
+   "Casino blackjack bet buttons, split with |",
+   "Claude"
+  ],
+  [
+   "casino_blackjack_pays",
+   "1.5",
+   "Blackjack (21 in two cards) pays this times the bet on top of the bet back",
+   "Claude"
+  ],
+  [
+   "casino_dealer_stands",
+   "17",
+   "DEALER-BOT stops taking cards at this total",
+   "Claude"
+  ],
+  [
+   "completion_start",
+   "97.0000001",
+   "GAME % COMPLETE starts here and never reaches 100 (owner)",
+   "Claude"
+  ],
+  [
+   "completion_curve",
+   "2",
+   "How slow the last bit of % complete is (higher = faster early, slower late)",
+   "Claude"
+  ],
+  [
+   "joint_puff_burn",
+   "0.1",
+   "Each puff (swing) burns this much of the joint (0.1 = 10 puffs)",
+   "Claude"
+  ],
+  [
+   "super_focus_seconds",
+   "60",
+   "Finish a whole joint (no strike-out): prompts cost no Focus and no drain for this long",
+   "Claude"
   ]
  ]
 }

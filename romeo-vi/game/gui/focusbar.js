@@ -50,19 +50,21 @@ export function createFocusBar({ state, focus, brrr, tuning }) {
       dots.replaceChildren(...Array.from({ length: Math.min(full, 20) }, () => Object.assign(document.createElement('i'), { className: 'dot' })));
     }
     value.textContent = Math.floor(f);
+    document.querySelector('#hud .focus').classList.toggle('super', focus.superFocus());
     smokeBtn.textContent = focus.smoking() ? focus.restLabel() : `Smoke a joint (${state.weed})`;
     smokeBtn.disabled = focus.smoking() || state.weed < 1;
     jointBtn.hidden = focus.smoking() || state.weed < 1;
     jointCount.textContent = `Smoke · ${state.weed} left`;
 
     const list = [];
+    if (focus.superFocus()) list.push(`SUPER FOCUS ${Math.ceil(((state.superFocusUntil || 0) - Date.now()) / 1000)}s`);
     if (f <= 0) list.push('Fried');
     if (focus.napping()) list.push('Napping: not working');
     else if (focus.smoking()) list.push('Baked');
     const text = list.join('|');
     if (tags.dataset.text !== text) {
       tags.dataset.text = text;
-      tags.replaceChildren(...list.map(t => Object.assign(document.createElement('span'), { className: 'tag', textContent: t })));
+      tags.replaceChildren(...list.map(t => Object.assign(document.createElement('span'), { className: t.startsWith('SUPER') ? 'tag super' : 'tag', textContent: t })));
     }
   }
 

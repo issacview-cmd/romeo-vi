@@ -40,6 +40,8 @@ import { showTitle } from './gui/title.js';
 import { createTexts } from './gui/texts.js';
 import { createClaims } from './gui/claims.js';
 import { createMobile } from './gui/mobile.js';
+import { createCasino } from './gui/casino.js';
+import { createCompletion } from './gui/completion.js';
 const mobile = createMobile(); // phones: touch buttons, drawer, turn-your-phone card
 import { createDiary } from './systems/diary.js';
 
@@ -146,6 +148,18 @@ const texts = createTexts({
 const focusBar = createFocusBar({ state, focus, brrr, tuning });
 // Claim boxes: paydays and side hustles wait for a click (Auto-claim in the Shop skips it).
 const claims = createClaims({ state, economy, brrr });
+// GAME % COMPLETE (owner): starts at 97.0000001, never reaches 100.
+const completion = createCompletion({ state, tuning, shopRows: shopRows.filter(r => r.id), mindRows: mindRows.filter(r => r.id), engines: economy.engines, rooms: layout.rooms });
+// PAID EVERY HOUR (owner): every prompt pays the job + side hustles, so money brrrs every prompt.
+const payEl = document.getElementById('paybuild');
+function drawPay() {
+  const r = economy.rates();
+  const bits = [`JOB +$${r.job.toFixed(2)}/HR`];
+  if (r.hustle) bits.push(`HUSTLES +$${r.hustle.toFixed(2)}/HR`);
+  payEl.textContent = bits.join(' · ');
+}
+// Casino app on the PC (owner). Blackjack first.
+globalThis.romeoCasino = createCasino({ state, tuning, economy, brrr });
 
 // ---------- actions (what clicking an object does) ----------
 const ACTIONS = {
@@ -385,6 +399,8 @@ function frame(now) {
   economy.update();
   texts.update(now);
   claims.update();
+  completion.update(dt);
+  drawPay();
   diary.update();
   if (station.allBotsBought()) state.events.all_bots = true; // unlocks the Bot manager in the Shop
   pc.update(now, dt);

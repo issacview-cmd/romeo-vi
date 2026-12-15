@@ -18,6 +18,7 @@ const ICONS = [
   { id: 'abandoned', app: 'abandoned', name: 'Abandoned projects', tag: 'I-V', color: '#e6781e' },
   { id: 'calendar', app: 'calendar', name: 'Calendar', tag: '31', color: '#ffff55' },
   { id: 'email', app: 'email', name: 'Email', tag: '@', color: '#3ce6ff' },
+  { id: 'casino', app: 'casino', name: 'Online Casino', tag: '♠', color: '#ff46a0', unlock: s => s.paydaysPaid >= 1 }, // owner: casino app, after the first payday
 ];
 
 // ROMEO I to V. Opening one is sad.
@@ -62,6 +63,7 @@ export function createDesktop({ economy, diary, ideas: ideasRef, state, tuning, 
     if (ic.app === 'settings') renderSettings();
     if (ic.app === 'calendar') renderCalendar();
     if (ic.app === 'email') renderEmail();
+    if (ic.app === 'casino') globalThis.romeoCasino?.render();
   }
 
   // ---------- KPIs: real and useless stats ----------
