@@ -16,7 +16,7 @@ export function createShop({ state, rows, economy, focus, notify, ideas }) {
 
   function visible() {
     for (const it of items) if (!state.seen[it.id] && unlocked(it.rule, state)) state.seen[it.id] = true;
-    return items.filter(it => state.seen[it.id]);
+    return items.filter(it => state.seen[it.id] && it.rule !== 'never'); // 'never' = retired item
   }
 
   const price = it => Math.ceil(it.base * it.growth ** owned(it.id));
@@ -49,5 +49,16 @@ export function createShop({ state, rows, economy, focus, notify, ideas }) {
     return m;
   }
 
-  return { visible, price, soldOut, buy, drainMultiplier, items };
+  // Any other `key*amount` effect (tokens_per_prompt*1.1, rogue*0.9...) stacks with the
+  // Mind tree's multipliers (main.js folds this into ideas.mult).
+  function mult(key) {
+    let m = 1;
+    for (const it of items) {
+      const e = parseEffect(it.effect);
+      if (e && e.key === key && e.op === '*' && owned(it.id) > 0) m *= e.amount ** owned(it.id);
+    }
+    return m;
+  }
+
+  return { visible, price, soldOut, buy, drainMultiplier, mult, items };
 }

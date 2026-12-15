@@ -44,6 +44,12 @@ export function autoTag(layout) {
     const half = Math.floor(chargers.length / 2);
     const sides = [[chargers.slice(0, half), desks.filter(d => d.x < mid)], [chargers.slice(half), desks.filter(d => d.x >= mid)]];
     for (const [cs, ds] of sides) cs.forEach((c, i) => { if (ds[i]) c.slot = `charger_${n(ds[i])}`; });
+    // Owner: the buy-a-bot outlines sit on the chargers. A bot outline on a charger takes
+    // that charger's desk number; one anywhere else still goes with its nearest desk.
+    for (const o of of(BOT)) {
+      const c = chargers.find(c => c.slot && dist(o, c) < 24);
+      if (c) o.slot = `bot_${c.slot.split('_')[1]}`;
+    }
     base += desks.length;
   }
   return layout;

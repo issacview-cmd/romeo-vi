@@ -103,10 +103,10 @@ export function createBots({ state, station, world, sprites, tuning }) {
   // Draw calls for the room, sorted with everything else by depth.
   // The Bot manager (Shop): stands by Romeo's desk in the bunker, facing the room.
   function managerThing(time) {
-    const sheet = sprites.bot_manager_idle, room = world.rooms[0];
+    const sheet = sprites.bot_manager_boss || sprites.bot_manager_idle, room = world.rooms[0]; // owner: Romeo-sized boss bot
     if (!station.manager() || !sheet || !room) return [];
     const x = room.px + 204, y = room.py + 112;
-    return [{ depth: y, draw: g => drawFrame(g, sheet, 0, Math.floor(time / 160) % sheet.frames, x, y, false) }];
+    return [{ depth: y, draw: g => drawFrame(g, sheet, 0, Math.floor(time / 260) % sheet.frames, x, y, false) }];
   }
 
   function things(time) {

@@ -193,23 +193,23 @@
     },
     {
      "sprite": "ph_buy_bots",
-     "x": 80,
-     "y": 236
+     "x": 104,
+     "y": 96
     },
     {
      "sprite": "ph_buy_bots",
-     "x": 200,
-     "y": 172
+     "x": 252,
+     "y": 96
     },
     {
      "sprite": "ph_buy_bots",
-     "x": 208,
-     "y": 240
+     "x": 296,
+     "y": 96
     },
     {
      "sprite": "ph_buy_bots",
-     "x": 80,
-     "y": 172
+     "x": 64,
+     "y": 96
     },
     {
      "sprite": "ph_upgrade_pc",

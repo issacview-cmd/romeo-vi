@@ -57,7 +57,7 @@
   ],
   [
    "StreamFlix subscription",
-   "\"Research.\" Creativity bonus when watched",
+   "\"Research.\" +10% tokens per prompt",
    "90",
    "Costs 5 per watch",
    "8",
@@ -69,7 +69,7 @@
    "",
    "Creative investments",
    "shop_streamflix",
-   "none",
+   "tokens_per_prompt*1.1",
    "paydays>=1",
    "1"
   ],
@@ -165,7 +165,7 @@
   ],
   [
    "Anime figure",
-   "Creativity",
+   "Moral support. +10% prompts per click",
    "200",
    "None",
    "16",
@@ -177,13 +177,13 @@
    "",
    "Creative investments",
    "shop_anime_figure",
-   "none",
+   "prompts_per_click*1.1",
    "prompts>=60",
    "1"
   ],
   [
    "Second streaming sub",
-   "Another creativity source",
+   "More \"research.\" +10% tokens per prompt",
    "120",
    "Costs 5 per watch",
    "10",
@@ -195,7 +195,7 @@
    "",
    "Creative investments",
    "shop_second_stream",
-   "none",
+   "tokens_per_prompt*1.1",
    "owned:shop_streamflix>=1",
    "1"
   ],
@@ -219,7 +219,7 @@
   ],
   [
    "Auto-claim",
-   "Paydays and side hustles go straight into your money. No more clicking CLAIM",
+   "Retired: pay now lands every prompt, nothing to claim",
    "2500",
    "None",
    "",
@@ -232,7 +232,7 @@
    "Business expenses",
    "shop_auto_claim",
    "none",
-   "paydays>=1",
+   "never",
    "1"
   ],
   [

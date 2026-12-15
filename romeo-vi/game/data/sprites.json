@@ -343,5 +343,11 @@
     "frames": 8,
     "scale": 1,
     "pivot": 40
+  },
+  "bot_manager_boss": {
+    "file": "romeo-vi/art/tiers/bot_manager_boss.png",
+    "cell": 72,
+    "frames": 4,
+    "scale": 1
   }
 }

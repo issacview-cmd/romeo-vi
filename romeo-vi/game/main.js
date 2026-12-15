@@ -42,6 +42,7 @@ import { createClaims } from './gui/claims.js';
 import { createMobile } from './gui/mobile.js';
 import { createCasino } from './gui/casino.js';
 import { createCompletion } from './gui/completion.js';
+import { createStatsPanel } from './gui/statspanel.js';
 const mobile = createMobile(); // phones: touch buttons, drawer, turn-your-phone card
 import { createDiary } from './systems/diary.js';
 
@@ -77,6 +78,8 @@ const focus = createFocus({
   }),
 });
 shop = createShop({ state, rows: shopRows, economy, focus, notify, ideas });
+// Shop items with a `key*amount` effect stack with the Mind tree (owner: everything buyable must do something).
+{ const ideaMult = ideas.mult; ideas.mult = k => ideaMult(k) * shop.mult(k); }
 // Tiered things (4 buys per tier, top tier unlimited): computers and bots.
 const pcStats = tieredRows.filter(r => r.set === 'Computer' && r.stat);
 const botStats = botRows.filter(r => r.id.startsWith('up_'));
@@ -101,7 +104,13 @@ const PC_MODEL = { agent_intern: 'ti99', agent_junior: 'pet', agent_senior: 'mac
 const world = createWorld(ownedLayout, sprites, {
   skin: o => {
     const pc = o.slot?.startsWith('pc_') && PC_MODEL[o.sprite] && state.slots[o.slot];
-    return pc ? sprites[`pc_${PC_MODEL[o.sprite]}_t${station.colorTier(station.pcTiers, pc)}`] : null;
+    if (!pc) return null;
+    // Owner: a fully upgraded computer turns into the next PC (TI-99 → PET → Mac → IBM).
+    // Each tier up moves one model on too; it stops at the IBM.
+    const MODELS = ['ti99', 'pet', 'mac', 'ibm'];
+    const step = (pc.tier || 1) - 1 + (station.pcTiers.maxed(pc) ? 1 : 0);
+    const model = MODELS[Math.min(MODELS.length - 1, MODELS.indexOf(PC_MODEL[o.sprite]) + step)];
+    return sprites[`pc_${model}_t${station.colorTier(station.pcTiers, pc)}`];
   },
   visible: o => o.slot ? station.owned(o.slot)
     : o.action === 'unlock_server_room' ? o.expand && station.allBotsBought()
@@ -118,6 +127,8 @@ const delegateBonus = () => delegating() ? 1 + tuning.delegate_bonus_per_bot * w
 prompting.hooks.bonus = delegateBonus;
 globalThis.romeoDelegate = { delegating, delegateBonus };
 const sidebar = createSidebar({ state, station, bots, world });
+// STATS PANEL (owner): right column, live per-second numbers + every computer and bot.
+const statsPanel = createStatsPanel({ state, station, bots, focus });
 const romeo = createRomeo({ world, sprites, tuning, state });
 const grid = createDevGrid({ world, tile: layout.tile });
 
@@ -391,6 +402,7 @@ function frame(now) {
   focus.update(dt);
   baseball.update(dt, now);
   sidebar.update(dt);
+  statsPanel.update(dt);
   desktop.update(dt);
   auto.update(dt);
   portrait.update();

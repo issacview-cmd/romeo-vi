@@ -664,3 +664,21 @@ body.super-focus #portrait { animation: sf-portrait 1.6s linear infinite; }
   33% { box-shadow: 0 0 12px #ff46a0, 0 0 26px #962878; }
   66% { box-shadow: 0 0 12px #3ce6ff, 0 0 26px #ff46a0; }
 }
+
+/* STATS PANEL (owner: "this game is all numbers"): right column */
+#statspanel { background: #160a28e6; border: 2px solid #962878; border-radius: 8px; padding: 8px 10px; max-height: calc(100vh - 140px); overflow: hidden; font-variant-numeric: tabular-nums; }
+#statspanel[hidden] { display: none; }
+#statspanel .kp-title small { font-size: 11px; color: #9aa0c0; margin-left: 4px; }
+.sp-live { margin-bottom: 8px; }
+.sp-rate { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; color: #9aa0c0; letter-spacing: 1px; }
+.sp-rate b { font: 18px Impact, sans-serif; letter-spacing: .5px; }
+.sp-item { margin: 4px 0 6px; }
+.sp-head { display: flex; gap: 6px; align-items: baseline; font-size: 12px; }
+.sp-head b { color: #e8e8f0; }
+.sp-head small { color: #9aa0c0; }
+.sp-head em { margin-left: auto; font-style: normal; font-size: 11px; color: #ff963c; }
+.sp-head em.good { color: #4fd463; } .sp-head em.bad { color: #ff4d4d; }
+.sp-bar { display: block; height: 4px; background: #2a1a40; border-radius: 2px; overflow: hidden; margin: 2px 0; }
+.sp-bar > i { display: block; height: 100%; transition: width .25s linear; }
+.sp-stats { font-size: 10px; color: #b8b8d0; letter-spacing: .3px; }
+body.touch #statspanel { display: none; }

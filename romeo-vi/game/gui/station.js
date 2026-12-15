@@ -25,7 +25,8 @@ export function createStationWindow({ state, station, economy, notify, rarityOf,
     for (const s of stats) {
       const n = item.buys[s.id] || 0, capN = tiers.cap(item.tier);
       const row = el('div', 'st-row');
-      row.append(el('span', 'st-stat', s.stat), el('span', 'muted', s.what_it_does), el('span', 'st-count', capN === Infinity ? `${n}` : `${n}/${capN}`));
+      const each = tiers.isTop(item.tier) ? s.top_tier_unlimited : s.effect_per_buy_tiers_1_to_4;
+      row.append(el('span', 'st-stat', s.stat), el('span', 'muted', `${s.what_it_does} · ${each} each`), el('span', 'st-count', capN === Infinity ? `${n}` : `${n}/${capN}`));
       const btn = el('button', 'small');
       if (!tiers.canBuyStat(item, s.id)) { btn.textContent = 'Maxed'; btn.disabled = true; }
       else {

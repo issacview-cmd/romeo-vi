@@ -6,8 +6,8 @@
 import { fmt, signed } from '../systems/economy.js';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const MODE = { charging: 'charging', to_charger: 'walking', wander: 'stuck', to_pc: 'walking', idle: 'working' };
-const MODE_COLOR = { working: '#ffff55', walking: '#3ce6ff', charging: '#7cfc8a', stuck: '#ff6b6b' };
+const MODE = { charging: 'charging', to_charger: 'walking', wander: 'distracted', to_pc: 'walking', idle: 'working' };
+const MODE_COLOR = { working: '#ffff55', walking: '#3ce6ff', charging: '#7cfc8a', distracted: '#ff6b6b' };
 
 export function createSidebar({ state, station, bots, world }) {
   const el = document.getElementById('kpanel');
@@ -38,7 +38,7 @@ export function createSidebar({ state, station, bots, world }) {
 
   function update(dt) {
     for (const [slot, b] of Object.entries(bots.bots)) {
-      const t = time[slot] ||= { working: 0, walking: 0, charging: 0, stuck: 0 };
+      const t = time[slot] ||= { working: 0, walking: 0, charging: 0, distracted: 0 };
       t[MODE[b.mode] || 'working'] += dt;
     }
     redraw -= dt;

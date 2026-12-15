@@ -94,7 +94,7 @@ export function createStation({ state, tuning, world, economy, notify, pcTiers, 
     hooks.onCollect?.(slot, prompts, byBot, Math.round(prompts * tokensEach)); // brrr burst from the computer (main.js)
     // A bot's click can turn the computer rogue (Malware shield lowers it).
     if (byBot) {
-      const perCycle = Math.max(0.005, botStart.rogue_chance_start * botTiers.mult(byBot, 'up_shield') * ideas.mult('rogue'));
+      const perCycle = Math.max(0.005, botStart.rogue_chance_start * botTiers.mult(byBot, 'up_shield') * pcTiers.mult(pc, 'pc_fans') * ideas.mult('rogue')); // Fans: less overheating
       if (Math.random() < perCycle / clicksPerCharge(byBot)) {
         pc.rogue = true;
         notify("A computer went rogue. It's coding Issac's game!", 'bad');
