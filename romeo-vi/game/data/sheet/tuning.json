@@ -1,5 +1,5 @@
 {
- "range": "Tuning!A1:D97",
+ "range": "Tuning!A1:D100",
  "values": [
   [
    "ID",
@@ -581,6 +581,24 @@
    "super_focus_seconds",
    "60",
    "Finish a whole joint (no strike-out): prompts cost no Focus and no drain for this long",
+   "Claude"
+  ],
+  [
+   "debt_income_shave",
+   "0.1",
+   "With card debt, this share of all pay piles up as a card payment due (paid in the PAY YOUR DEBT popup)",
+   "Claude"
+  ],
+  [
+   "casino_super_luck",
+   "0.6",
+   "HIDDEN: during SUPER FOCUS, chance each blackjack card is rigged for Romeo",
+   "Claude"
+  ],
+  [
+   "debt_bill_seconds",
+   "120",
+   "PAY YOUR DEBT popup every this many real seconds. You must hit PAY; it can take cash to 0",
    "Claude"
   ]
  ]

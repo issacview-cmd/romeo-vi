@@ -51,6 +51,7 @@ export function createFocusBar({ state, focus, brrr, tuning }) {
     }
     value.textContent = Math.floor(f);
     document.querySelector('#hud .focus').classList.toggle('super', focus.superFocus());
+    document.body.classList.toggle('super-focus', focus.superFocus()); // portrait glows too
     smokeBtn.textContent = focus.smoking() ? focus.restLabel() : `Smoke a joint (${state.weed})`;
     smokeBtn.disabled = focus.smoking() || state.weed < 1;
     jointBtn.hidden = focus.smoking() || state.weed < 1;

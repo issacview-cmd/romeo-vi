@@ -657,3 +657,10 @@ body.touch #paybuild, body.touch #completion { font-size: 9px; }
 @keyframes sf-flow { to { background-position: 300% 0; } }
 @keyframes sf-pulse { 50% { box-shadow: 0 0 10px #ff46a0, 0 0 22px #ff963c, 0 0 34px #3ce6ff; } }
 #debuffs .tag.super { background: linear-gradient(90deg, #ff46a0, #ff963c); color: #fff; border-color: #ffff55; box-shadow: 0 0 8px #ff46a0; }
+/* SUPER FOCUS: Romeo's portrait glows too */
+body.super-focus #portrait { animation: sf-portrait 1.6s linear infinite; }
+@keyframes sf-portrait {
+  0%, 100% { box-shadow: 0 0 10px #ffff55, 0 0 22px #ff963c; }
+  33% { box-shadow: 0 0 12px #ff46a0, 0 0 26px #962878; }
+  66% { box-shadow: 0 0 12px #3ce6ff, 0 0 26px #ff46a0; }
+}

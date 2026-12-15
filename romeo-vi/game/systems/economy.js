@@ -71,6 +71,9 @@ export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = 
     state.payAt = now;
     const r = rates();
     const pay = (r.job + r.hustle) * hours;
+    // DEBT BILL (owner): in debt, debt_income_shave (10%) of every paycheck piles up as a
+    // card payment due. Every debt_bill_seconds (2 min) a PAY YOUR DEBT popup takes it.
+    if (state.cardBalance > 0) state.debtDue = Math.min(state.cardBalance, (state.debtDue || 0) + pay * (tuning.debt_income_shave ?? 0.1));
     state.money += pay;
     state.moneyEarned = (state.moneyEarned || 0) + pay;
   }
@@ -96,7 +99,32 @@ export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = 
     return c.amount;
   }
 
+  // The PAY YOUR DEBT popup. Both buttons pay (it's a bill). Red minus brrr off the money.
+  let billOpen = false;
+  function debtBill() {
+    const now = Date.now();
+    state.debtBillAt ??= now + (tuning.debt_bill_seconds ?? 120) * 1000;
+    if (billOpen || now < state.debtBillAt) return;
+    state.debtBillAt = now + (tuning.debt_bill_seconds ?? 120) * 1000;
+    const due = Math.min(state.debtDue || 0, state.cardBalance);
+    if (due < 0.01) return;
+    billOpen = true;
+    globalThis.sfx?.play('cant_afford');
+    const pay = () => {
+      billOpen = false;
+      const amt = Math.min(state.debtDue || 0, state.cardBalance, Math.max(0, state.money));
+      if (amt <= 0) return notify('No cash to pay the card. It waits.', 'bad');
+      state.money -= amt;
+      state.cardBalance -= amt;
+      state.debtDue -= amt;
+      hooks.onShave?.(amt);
+      notify(`-$${fmt(amt)} paid on the card`, 'neutral');
+    };
+    ask({ title: 'PAY YOUR DEBT', text: `Card payment due: $${fmt(due)}. That's 10% of everything you made. Card balance $${fmt(state.cardBalance)}.`, yes: 'PAY', no: 'PAY ANYWAY', onYes: pay, onNo: pay });
+  }
+
   function update() {
+    debtBill();
     // Paydays
     const due = paydaysDue(state, tuning);
     if (due > state.paydaysPaid) {

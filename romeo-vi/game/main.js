@@ -148,6 +148,11 @@ const texts = createTexts({
 const focusBar = createFocusBar({ state, focus, brrr, tuning });
 // Claim boxes: paydays and side hustles wait for a click (Auto-claim in the Shop skips it).
 const claims = createClaims({ state, economy, brrr });
+// DEBT SHAVE (owner): red minus chips pop off the money counter and fly to the card.
+economy.hooks.onShave = n => {
+  const r = document.getElementById('money')?.getBoundingClientRect();
+  if (r?.width) brrr.burst({ x: r.left + r.width / 2, y: r.top + r.height / 2, amount: -n, kind: 'money', fmt: v => '$' + fmt(v), to: 'card' });
+};
 // GAME % COMPLETE (owner): starts at 97.0000001, never reaches 100.
 const completion = createCompletion({ state, tuning, shopRows: shopRows.filter(r => r.id), mindRows: mindRows.filter(r => r.id), engines: economy.engines, rooms: layout.rooms });
 // PAID EVERY HOUR (owner): every prompt pays the job + side hustles, so money brrrs every prompt.
@@ -159,7 +164,7 @@ function drawPay() {
   payEl.textContent = bits.join(' · ');
 }
 // Casino app on the PC (owner). Blackjack first.
-globalThis.romeoCasino = createCasino({ state, tuning, economy, brrr });
+globalThis.romeoCasino = createCasino({ state, tuning, economy, brrr, focus });
 
 // ---------- actions (what clicking an object does) ----------
 const ACTIONS = {
@@ -421,7 +426,16 @@ function frame(now) {
   world.drawRooms(g);
   const wall = Date.now(); // computers use real time, so they keep working while you're away
   const things = [...world.standing(), ...roomView.things(wall), ...roomView.pads(world, station.allBotsBought()), ...bots.things(now)];
-  things.push({ depth: romeo.me.y, draw: g2 => romeo.draw(g2, now) });
+  // SUPER FOCUS (owner): Romeo glows in our sunset colors while he's in the flow state.
+  things.push({ depth: romeo.me.y, draw: g2 => {
+    if (!focus.superFocus()) return romeo.draw(g2, now);
+    const SUNSET = ['#ffff55', '#ff963c', '#ff46a0', '#962878', '#3ce6ff'];
+    g2.save();
+    g2.shadowColor = SUNSET[Math.floor(now / 160) % SUNSET.length];
+    g2.shadowBlur = 18 + 8 * Math.sin(now / 150);
+    romeo.draw(g2, now); romeo.draw(g2, now); // twice = brighter glow
+    g2.restore();
+  } });
   things.sort((a, b) => a.depth - b.depth).forEach(t => t.draw(g));
   if (!pc.isOpen && !stationWin.isOpen && !mindWin.isOpen && !mobile.on) drawSpaceHint(g); // phones use the USE button
   floaters.draw(g, romeo.me.x, romeo.me.y, now);

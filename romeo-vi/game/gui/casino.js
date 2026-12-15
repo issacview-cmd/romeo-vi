@@ -14,7 +14,18 @@ const WIN_LINES = ['DEALER-BOT: Recalculating house edge…', 'DEALER-BOT: Pleas
 const LOSE_LINES = ['DEALER-BOT: Thank you for your business expense.', 'DEALER-BOT: Card ACCEPTED.', 'DEALER-BOT: Try again. Statistically you are due. (You are not.)'];
 const PUSH_LINES = ['DEALER-BOT: A tie. Nobody is happy.'];
 
-export function createCasino({ state, tuning, economy, brrr }) {
+export function createCasino({ state, tuning, economy, brrr, focus }) {
+  // HIDDEN (owner): during SUPER FOCUS the deck quietly helps Romeo. casino_super_luck
+  // is the chance each card is picked for him (best card for Romeo, worst for the dealer).
+  const lucky = () => focus?.superFocus() && Math.random() < (tuning.casino_super_luck ?? 0.6);
+  function pull(cards, forRomeo) {
+    const d = hand.deck;
+    if (!lucky()) return d.pop();
+    const score = k => { const t = total([...cards, k]); return forRomeo ? (t > 21 ? -1 : t) : (t > 21 ? 99 : -t); };
+    let best = d.length - 1;
+    d.forEach((k, i) => { if (score(k) > score(d[best])) best = i; });
+    return d.splice(best, 1)[0];
+  }
   const pane = document.getElementById('app-casino');
   const C = (state.casino ||= { hands: 0, won: 0, lost: 0, biggest: 0 });
   let hand = null; // { bet, deck, me: [], dealer: [], done, result }
@@ -41,25 +52,27 @@ export function createCasino({ state, tuning, economy, brrr }) {
     if (!bet || !economy.spend(bet)) return;
     globalThis.sfx?.play('casino_deal', { gap: 0 });
     const deck = newDeck();
-    hand = { bet, deck, me: [deck.pop(), deck.pop()], dealer: [deck.pop(), deck.pop()], done: false };
+    hand = { bet, deck, me: [], dealer: [], done: false };
+    hand.me.push(pull(hand.me, true), pull(hand.me, true));
+    hand.dealer.push(pull(hand.dealer, false), pull(hand.dealer, false));
     if (blackjack(hand.me) || blackjack(hand.dealer)) finish();
     render();
   }
   function hit() {
-    hand.me.push(hand.deck.pop());
+    hand.me.push(pull(hand.me, true));
     globalThis.sfx?.play('casino_deal', { gap: 0 });
     if (total(hand.me) > 21) finish(); else if (total(hand.me) === 21) stand();
     render();
   }
   function stand() {
-    while (total(hand.dealer) < (tuning.casino_dealer_stands || 17)) hand.dealer.push(hand.deck.pop());
+    while (total(hand.dealer) < (tuning.casino_dealer_stands || 17)) hand.dealer.push(pull(hand.dealer, false));
     finish();
     render();
   }
   function double() {
     if (!economy.spend(hand.bet)) return;
     hand.bet *= 2;
-    hand.me.push(hand.deck.pop());
+    hand.me.push(pull(hand.me, true));
     if (total(hand.me) > 21) { finish(); render(); } else stand();
   }
 

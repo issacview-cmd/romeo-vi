@@ -21,6 +21,19 @@ export function createSound() {
   const prefs = { sfx: 0.7, music: 0.5, voice: 0.8, mute: false, ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') };
   let ctx = null;
   const buffers = {}, lastPlayed = {};
+  // SOFTER (owner: "make the sounds softer sorta"): every sound goes through one master
+  // chain: a lowpass that rounds off the harsh top, a gentle compressor, and a quieter level.
+  // Tuning-free on purpose (sound loads before the sheet); change SOFT_* here.
+  const SOFT_LEVEL = 0.6, SOFT_LOWPASS_HZ = 5200;
+  let masterNode = null;
+  function master() {
+    if (masterNode) return masterNode;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = SOFT_LOWPASS_HZ; lp.Q.value = 0.5;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.2;
+    const out = ctx.createGain(); out.gain.value = SOFT_LEVEL;
+    lp.connect(comp).connect(out).connect(ctx.destination);
+    return (masterNode = lp);
+  }
   let duckUntil = 0, lastVoice = -1e9;
   const loops = {}; // name -> { src, gain } while playing
 
@@ -60,7 +73,7 @@ export function createSound() {
     const danger = DANGER.has(name);
     if (danger) duckUntil = now + 1000;
     gain.gain.value = prefs.sfx * volume * (!danger && now < duckUntil ? 0.5 : 1);
-    src.connect(gain).connect(ctx.destination);
+    src.connect(gain).connect(master());
     src.start();
   }
 
@@ -73,7 +86,7 @@ export function createSound() {
     if (!buf) return;
     const src = ctx.createBufferSource(), gain = ctx.createGain();
     src.buffer = buf; gain.gain.value = prefs.voice;
-    src.connect(gain).connect(ctx.destination); src.start();
+    src.connect(gain).connect(master()); src.start();
   }
 
   // Background loops (room hum, server hum, bot charging). loop(name, true/false, volume).
@@ -88,7 +101,7 @@ export function createSound() {
       const src = ctx.createBufferSource(), gain = ctx.createGain();
       src.buffer = buf; src.loop = true; gain.gain.value = 0;
       gain.gain.setTargetAtTime(vol, ctx.currentTime, 0.3);
-      src.connect(gain).connect(ctx.destination); src.start();
+      src.connect(gain).connect(master()); src.start();
       loops[name] = { src, gain, volume };
     } else if (on && l?.gain) l.gain.gain.setTargetAtTime(vol, ctx.currentTime, 0.3);
     else if (!on && l) {
@@ -105,7 +118,7 @@ export function createSound() {
     const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + t0;
     o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+    o.connect(g).connect(master()); o.start(t); o.stop(t + dur + 0.02);
   }
   function synth(kind, volume = 0.5) {
     if (!ctx || prefs.mute || !prefs.sfx) return;
