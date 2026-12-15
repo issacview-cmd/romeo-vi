@@ -58,7 +58,7 @@ export function createBrrr({ tuning, state }) {
 
   // ---------- GAME COLORWAYS (owner: brrr colors = our game's colors) ----------
   // Each kind of number has its color; big bursts cycle the sunset gradient.
-  const KIND = { money: '#ffff55', tokens: '#3ce6ff', prompts: '#ff46a0', focus: '#4b8dff' } /* Focus gains are BLUE (owner) */;
+  const KIND = { money: '#ffff55', tokens: '#3ce6ff', prompts: '#ff46a0', focus: '#4b8dff', hours: '#ff963c' } /* Focus gains are BLUE (owner) */;
   const SUNSET = ['#ffff55', '#ff963c', '#c83c6e', '#962878', '#ff46a0', '#3ce6ff'];
   const LOSS = ['#ff4d4d', '#c81e28'];
   function colorOf(kind, bad, heat, k) {

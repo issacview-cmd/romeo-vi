@@ -158,7 +158,10 @@ const texts = createTexts({
 });
 const focusBar = createFocusBar({ state, focus, brrr, tuning });
 // Claim boxes: paydays and side hustles wait for a click (Auto-claim in the Shop skips it).
-const claims = createClaims({ state, economy, brrr });
+const claims = createClaims({ state, economy, brrr, tuning, onMail: () => { if (pc.isOpen) { desktop.drawIcons(); if (desktop.emailOpen) desktop.renderEmail(); } } });
+globalThis.romeoClaims = claims; // Email's CLAIM button
+globalThis.romeoEconomy = economy; // Email's ACCEPT OFFER button
+economy.hooks.onMail = () => { if (pc.isOpen) { desktop.drawIcons(); if (desktop.emailOpen) desktop.renderEmail(); } };
 // DEBT SHAVE (owner): red minus chips pop off the money counter and fly to the card.
 economy.hooks.onShave = n => {
   const r = document.getElementById('money')?.getBoundingClientRect();

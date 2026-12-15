@@ -4,7 +4,7 @@
 // tab) each pay weekly on their own weekday. Several paydays at once are added
 // up and shown once. Net worth = cash minus card debt.
 
-import { paydaysDue, timesPassed, totalHours } from './clock.js';
+import { paydaysDue, timesPassed, totalHours, gameTime } from './clock.js';
 import { num } from './rules.js';
 
 export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = [] }) {
@@ -84,7 +84,9 @@ export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = 
   state.claims ||= [];
   const autoClaim = () => (state.owned?.shop_auto_claim || 0) > 0;
   function income(amount, title, from) {
-    const c = { amount, title, from, id: Date.now() + Math.random() };
+    const now = Date.now();
+    // Shown as a box for claim_box_seconds; missed ones go to Email and pop back (gui/claims.js).
+    const c = { amount, title, from, id: now + Math.random(), showUntil: now + (tuning.claim_box_seconds ?? 15) * 1000 };
     state.claims.push(c);
     globalThis.sfx?.play('payday', { volume: 0.7 });
     if (autoClaim()) claim(c);
@@ -123,8 +125,21 @@ export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = 
     ask({ title: 'PAY YOUR DEBT', text: `Card payment due: $${fmt(due)}. That's 10% of everything you made. Card balance $${fmt(state.cardBalance)}.`, yes: 'PAY', no: 'PAY ANYWAY', onYes: pay, onNo: pay });
   }
 
+  // DAILY PAY (owner: 'i want both'): pay still lands every prompt, AND each new game day
+  // drops a Daily pay claim worth daily_pay_hours of the job + side hustle rate.
+  function dailyPay() {
+    const day = gameTime(state, tuning).day;
+    state.dailyDay ??= day;
+    if (day <= state.dailyDay) return;
+    const days = day - state.dailyDay;
+    state.dailyDay = day;
+    const r = rates(), amount = (r.job + r.hustle) * (tuning.daily_pay_hours ?? 24) * days;
+    income(amount, days === 1 ? `Daily pay · Day ${day}` : `Daily pay ×${days}`, r.hustle ? 'Your job + side hustles' : 'Your job');
+  }
+
   function update() {
     debtBill();
+    dailyPay();
     // Paydays
     const due = paydaysDue(state, tuning);
     if (due > state.paydaysPaid) {
@@ -158,12 +173,30 @@ export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = 
         text: `Raise your credit limit to $${fmt(newLimit)}? No credit check. Great news for you.`,
         yes: 'Accept', no: 'Throw it away',
         onYes: () => { state.cardLimit = newLimit; state.offerShown = false; notify(`Credit limit $${fmt(newLimit)}`, 'good'); },
-        onNo: () => { setTimeout(() => { state.offerShown = false; }, 60000); },
+        // Owner: declining (or Esc) doesn't lose it. The offer waits in Email with an ACCEPT
+        // button. No new popups while it sits there (offerShown stays on).
+        onNo: () => {
+          const t = gameTime(state, tuning);
+          (state.inbox ||= []).unshift({ who: 'RomeoBank Card Services', subject: "You're pre-approved! (offer inside)",
+            body: `Still interested? Raise your limit to $${fmt(newLimit)}. No credit check. This offer never expires. Neither does the debt.`,
+            offer: { limit: newLimit }, day: t.day, clock: t.clock, read: false });
+          hooks.onMail?.();
+        },
       });
     }
   }
 
-  return { rates, hooks, claim, autoClaim, canAfford, spend, payCard, update, cardRoom, netWorth, engines, engineOwned, engineOpen, engineQualifies, buyEngine };
+  // Accept a card offer from Email.
+  function acceptOffer(m) {
+    if (!m.offer || m.offer.used) return;
+    m.offer.used = true;
+    state.cardLimit = Math.max(state.cardLimit, m.offer.limit);
+    state.offerShown = false;
+    globalThis.sfx?.play('shop_buy');
+    notify(`Credit limit $${fmt(state.cardLimit)}`, 'good');
+  }
+
+  return { acceptOffer, rates, hooks, claim, autoClaim, canAfford, spend, payCard, update, cardRoom, netWorth, engines, engineOwned, engineOpen, engineQualifies, buyEngine };
 }
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];

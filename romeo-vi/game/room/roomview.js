@@ -94,7 +94,11 @@ export function createRoomView({ state, station, sprites, economy, world }) {
             const t = station.colorTier(station.pcTiers, pc);
             const bob = Math.sin(now / 200) * (1.5 + t * 0.3), cx = b.x + b.w / 2, cy = b.y - 5 - t * 0.5 + bob;
             const col = t >= 6 ? SUNSET[Math.floor(now / 120) % SUNSET.length] : READY[t - 1];
-            const r = 2.5 + t * 0.5, pulse = 0.5 + 0.5 * Math.sin(now / 150);
+            // Owner: the bulb gets bigger the more it's holding (prompts one click gives), up to 5x:
+            // 1 prompt = 1x, 10 = 2x, 100 = 3x, 1,000 = 4x, 10,000+ = 5x.
+            const holds = station.promptsPerClick(pc, null);
+            const grow = Math.min(5, Math.max(1, 1 + Math.log10(Math.max(1, holds))));
+            const r = (2.5 + t * 0.5) * grow, pulse = 0.5 + 0.5 * Math.sin(now / 150);
             g.save();
             g.shadowColor = col; g.shadowBlur = 2 + t * 2 * pulse;
             g.fillStyle = col; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();

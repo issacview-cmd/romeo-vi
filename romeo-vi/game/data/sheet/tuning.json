@@ -1,5 +1,5 @@
 {
- "range": "Tuning!A1:D100",
+ "range": "Tuning!A1:D103",
  "values": [
   [
    "ID",
@@ -599,6 +599,24 @@
    "debt_bill_seconds",
    "120",
    "PAY YOUR DEBT popup every this many real seconds. You must hit PAY; it can take cash to 0",
+   "Claude"
+  ],
+  [
+   "claim_box_seconds",
+   "15",
+   "A money claim box stays on screen this long; missed ones go to Email",
+   "Claude"
+  ],
+  [
+   "claim_repop_seconds",
+   "90",
+   "Missed claims pop back up every this many seconds until claimed",
+   "Claude"
+  ],
+  [
+   "daily_pay_hours",
+   "24",
+   "Daily pay claim = this many hours of job + side hustle pay, once per game day",
    "Claude"
   ]
  ]

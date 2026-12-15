@@ -34,6 +34,14 @@ export function createHud({ state, tuning, brrr }) {
     } });
   brrr.track({ id: 'money', kind: 'money', fromRomeo: true, label: 'Money', get: () => state.money, el: money, chipFmt: n => '$' + (n >= 1e6 ? bigNumber(n) : fmt(n)), celebrate: true, give: n => { state.money += n; state.moneyEarned += n; } });
   brrr.track({ id: 'card', kind: 'money', get: () => state.cardBalance, el: card, chipFmt: n => '$' + (n >= 1e6 ? bigNumber(n) : fmt(n)), upIsBad: true, eqDy: 20 });
+  // HOURS WORKED ON THE GAME (owner): every prompt is an hour of Romeo's life. Only goes up.
+  const hoursEl = $('hoursworked');
+  const hoursWorked = () => state.clockPrompts * tuning.hours_per_prompt;
+  brrr.track({ id: 'hours', kind: 'hours', label: 'Hours worked', get: hoursWorked, el: hoursEl, chipFmt: n => fmt(n) + ' HR' });
+  // DIGITAL CLOCK (owner): moves every game hour, on the hour, with a flip and a tick.
+  const dc = $('dclock'), dcDay = dc.querySelector('.dc-day'), dcH = dc.querySelector('.dc-h'), dcM = dc.querySelector('.dc-m'), dcAp = dc.querySelector('.dc-ap');
+  const WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  let lastHour = null;
   brrr.track({ id: 'bank', kind: 'prompts', label: 'Prompts to spend', get: () => state.promptBank, el: sent, chipFmt: n => bigNumber(n), celebrate: true, give: n => { state.promptBank += n; } });
 
   // Tokens per second is measured, not guessed: tokens gained over the last 5 seconds.
@@ -58,7 +66,18 @@ export function createHud({ state, tuning, brrr }) {
 
     const t = gameTime(state, tuning);
     day.textContent = `Day ${t.day.toLocaleString()}`;
-    sent.textContent = `${t.clock} · ${Math.floor(brrr.shown('bank')).toLocaleString()} prompts to spend`;
+    sent.textContent = `${Math.floor(brrr.shown('bank')).toLocaleString()} prompts to spend`;
+    hoursEl.textContent = `${fmt(Math.floor(brrr.shown('hours')))} HOURS WORKED ON THE GAME`;
+    const hours = state.clockPrompts * tuning.hours_per_prompt;
+    if (hours !== lastHour) {
+      const first = lastHour === null;
+      lastHour = hours;
+      dcDay.textContent = t.clock.split(' ')[0].toUpperCase();
+      dcH.textContent = String(t.hour % 12 || 12).padStart(2, '0');
+      dcM.textContent = '00';
+      dcAp.textContent = t.hour < 12 ? 'AM' : 'PM';
+      if (!first) { dc.classList.remove('tick'); void dc.offsetWidth; dc.classList.add('tick'); globalThis.sfx?.play('ui_click', { volume: 0.25, gap: 120 }); }
+    }
     money.textContent = `$${fmt(brrr.shown('money'))}`;
     const debt = brrr.shown('card');
     card.textContent = debt > 0.005 || state.cardBalance > 0 ? `Card -$${fmt(Math.max(0, debt))}` : '';

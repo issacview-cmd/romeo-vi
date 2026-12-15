@@ -154,7 +154,7 @@ export function createStation({ state, tuning, world, economy, notify, pcTiers, 
     perfectRate,
     colorTier,
     owned, count, buyable, priceOf, buy, find, slotsOf, slotObjects, num,
-    collect, ready, cooldownMs, chargeSeconds, heatOf, fastChargers, fastChargerPrice, buyFastCharger, clicksPerCharge, botSpeed, wanderChance, wanderSeconds, allBotsBought,
+    promptsPerClick, collect, ready, cooldownMs, chargeSeconds, heatOf, fastChargers, fastChargerPrice, buyFastCharger, clicksPerCharge, botSpeed, wanderChance, wanderSeconds, allBotsBought,
     pcTiers, botTiers,
   };
 }

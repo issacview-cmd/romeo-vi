@@ -114,6 +114,19 @@ export function createDesktop({ economy, diary, ideas: ideasRef, state, tuning, 
         const body = el('div', 'mail-body');
         body.append(el('div', 'mail-meta', `From: ${m.who}   To: Romeo`), el('p', null, m.body));
         if (m.reply) body.append(el('div', 'mail-reply-head', 'RE: ' + m.subject + ' (sent by Romeo)'), el('p', 'mail-reply', m.reply));
+        if (m.claimId != null) { // missed money (owner): claim it right here
+          const open = (state.claims || []).some(c => c.id === m.claimId);
+          const b = el('button', 'small gold', open ? 'CLAIM' : 'CLAIMED');
+          b.disabled = !open;
+          b.onclick = () => { globalThis.romeoClaims?.claimById(m.claimId, b.getBoundingClientRect()); renderEmail(); };
+          body.append(b);
+        }
+        if (m.offer) { // a declined credit card offer, still good (owner)
+          const b = el('button', 'small gold', m.offer.used ? 'ACCEPTED' : 'ACCEPT OFFER');
+          b.disabled = !!m.offer.used;
+          b.onclick = () => { globalThis.romeoEconomy?.acceptOffer(m); renderEmail(); };
+          body.append(b);
+        }
         row.append(body);
       }
       return row;

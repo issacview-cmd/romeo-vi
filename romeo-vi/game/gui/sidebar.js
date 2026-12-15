@@ -78,6 +78,7 @@ export function createSidebar({ state, station, bots, world }) {
       ['Computers', fmt(pcs.length)],
       ['Farm coverage', pcs.length ? Math.round(covered / pcs.length * 100) + '%' : '—'],
       ['Net worth', signed(state.money - state.cardBalance)],
+      ['Hours worked on the game', Math.floor(state.clockPrompts).toLocaleString()],
       ['Games finished', '0'],
     ];
     const kpis = rows.map(([k, v]) => `<div class="kp-row"><span>${k}</span><b${k === 'Net worth' && v.startsWith('-') ? ' style="color:#ff6b6b"' : ''}>${v}</b></div>`).join('');
