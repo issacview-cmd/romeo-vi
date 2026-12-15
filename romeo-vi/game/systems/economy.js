@@ -6,6 +6,7 @@
 
 import { paydaysDue, timesPassed, totalHours, gameTime } from './clock.js';
 import { num } from './rules.js';
+import { bigNumber } from './numbers.js';
 
 export function createEconomy({ state, tuning, notify, ask, ideas, engineRows = [] }) {
   // ---------- side hustles (Money engines) ----------
@@ -205,5 +206,8 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 export const signed = n => (n < 0 ? '-$' : '$') + fmt(Math.abs(n));
 
 export function fmt(n) {
+  // Owner screenshot: giant raw numbers broke out of popups and KPIs. A billion and up
+  // reads as words instead ("2.66 TRILLION", "10.00 ROMEO-ILLION").
+  if (Math.abs(n) >= 1e9) return bigNumber(n, { long: true });
   return n >= 1000 ? Math.round(n).toLocaleString() : (Math.round(n * 100) / 100).toLocaleString();
 }
